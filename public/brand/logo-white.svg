@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 88" fill="none">
+  <!-- 3-point gold crown with curved base -->
+  <path
+    d="M12 14L20 22L28 8L36 22L44 14L40 28C32.5 25.5 23.5 25.5 16 28L12 14Z"
+    fill="#D9A441"
+  />
+  <!-- Thick gold key ring -->
+  <circle cx="28" cy="41" r="10.5" stroke="#D9A441" stroke-width="6.5" />
+  <!-- Key shaft and two left-pointing teeth -->
+  <rect x="24.8" y="51" width="6.4" height="29" rx="1.5" fill="#D9A441" />
+  <rect x="17" y="61" width="8.5" height="4.5" rx="1" fill="#D9A441" />
+  <rect x="17" y="70.5" width="8.5" height="4.5" rx="1" fill="#D9A441" />
+  <!-- Wordmark -->
+  <text
+    x="50"
+    y="59"
+    font-family="Montserrat, Inter, Arial, sans-serif"
+    font-size="29"
+    font-weight="800"
+    letter-spacing="0.5"
+    fill="#FFFFFF"
+  >KEY</text>
+  <text
+    x="50"
+    y="77"
+    font-family="Montserrat, Inter, Arial, sans-serif"
+    font-size="16"
+    font-weight="400"
+    letter-spacing="0.2"
+    fill="#E5E7EB"
+  >Digital Marketing</text>
+</svg>

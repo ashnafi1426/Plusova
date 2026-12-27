@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  OWNER
+  EDITOR
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  WON
+  LOST
+}
+
+enum Industry {
+  BEAUTY
+  PHONES_ELECTRONICS
+  TRAVEL
+  FOOD
+  RETAIL
+  OTHER
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(EDITOR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Service {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  name             String
+  shortDescription String
+  description      String           @db.Text
+  includedItems    String[]
+  audience         String
+  startingPrice    String?
+  iconName         String
+  imageUrl         String?
+  videoUrl         String?
+  videoPublicId    String?
+  faq              Json
+  sortOrder        Int              @default(0)
+  isPublished      Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  projects         ProjectService[]
+  enquiries        Enquiry[]
+
+  @@index([slug])
+}
+
+model Project {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  title            String
+  clientName       String
+  industry         Industry
+  summary          String           @db.Text
+  problem          String           @db.Text
+  solution         String           @db.Text
+  videoUrl         String?
+  videoPublicId    String?
+  posterUrl        String
+  galleryUrls      String[]
+  clientQuote      String?          @db.Text
+  clientPermission Boolean          @default(false)
+  isPublished      Boolean          @default(false)
+  isFeatured       Boolean          @default(false)
+  sortOrder        Int              @default(0)
+  publishedAt      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  results          ProjectResult[]
+  services         ProjectService[]
+  testimonials     Testimonial[]
+
+  @@index([slug, industry, isPublished, sortOrder])
+}
+
+model ProjectResult {
+  id        String   @id @default(cuid())
+  projectId String
+  label     String
+  value     String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, sortOrder])
+}
+
+model ProjectService {
+  projectId String
+  serviceId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, serviceId])
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  quote        String   @db.Text
+  personName   String
+  role         String
+  businessName String
+  photoUrl     String?
+  videoUrl     String?
+  projectId    String?
+  isPublished  Boolean  @default(false)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  project      Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+}
+
+model TeamMember {
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  bio          String   @db.Text
+  photoUrl     String
+  linkedinUrl  String?
+  instagramUrl String?
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Enquiry {
+  id          String        @id @default(cuid())
+  name        String
+  phone       String
+  email       String?
+  serviceId   String?
+  budgetRange String?
+  message     String        @db.Text
+  sourcePage  String
+  ipHash      String
+  userAgent   String?
+  status      EnquiryStatus @default(NEW)
+  notes       String?       @db.Text
+  contactedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  service     Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+}
+
+model SiteSettings {
+  id                String   @id @default("singleton")
+  companyName       String
+  tagline           String
+  aboutShort        String   @db.Text
+  phonePrimary      String
+  phoneSecondary    String
+  email             String
+  whatsappNumber    String
+  telegramHandle    String
+  address           String
+  mapEmbedUrl       String
+  openingHours      Json
+  facebookUrl       String
+  tiktokUrl         String
+  instagramUrl      String
+  defaultOgImageUrl String
+  aboutImageUrl     String?
+  proofStats        Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
