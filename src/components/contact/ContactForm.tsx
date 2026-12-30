@@ -237,7 +237,7 @@ export function ContactForm({
             <Input
               id="enquiry-phone"
               type="tel"
-              placeholder="0939 05 22 26"
+              placeholder="0969 90 90 69"
               aria-invalid={Boolean(errors.phone)}
               className={`mt-1.5 ${errors.phone ? "border-danger focus-visible:ring-danger" : ""}`}
               {...register("phone")}
@@ -324,8 +324,8 @@ export function ContactForm({
           ) : null}
         </div>
 
-        <div className="max-w-full overflow-x-auto">
-          <div ref={turnstileRef} />
+        <div className="max-w-full overflow-hidden">
+          <div ref={turnstileRef} className="origin-left scale-[0.94] sm:scale-100" />
           {errors.turnstileToken ? (
             <p className="mt-1 text-small text-danger">
               {errors.turnstileToken.message}

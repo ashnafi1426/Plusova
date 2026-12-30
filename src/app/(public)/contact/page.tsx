@@ -44,9 +44,9 @@ export default async function ContactPage() {
         imageUrl="/brand/plusova-yt-avatar.jpg"
       />
 
-      <Section variant="white" className="pb-28 lg:pb-[100px]">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-          <div className="lg:col-span-5">
+      <Section variant="white" className="pb-16 sm:pb-20 lg:pb-[100px]">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0 lg:col-span-5">
             <ContactDetails
               phonePrimary={settings.phonePrimary}
               phoneSecondary={settings.phoneSecondary}
@@ -61,14 +61,14 @@ export default async function ContactPage() {
             />
           </div>
 
-          <div id="contact-form" className="scroll-mt-24 lg:col-span-7 lg:row-span-2">
+          <div id="contact-form" className="min-w-0 scroll-mt-24 lg:col-span-7 lg:row-span-2">
             <Suspense fallback={<Skeleton className="h-[540px] w-full" />}>
               <ContactForm services={serviceOptions} sourcePage="/contact" />
             </Suspense>
           </div>
 
           {/* After the form on phones, under the contact details on desktop */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <MapEmbed
               embedUrl={settings.mapEmbedUrl}
               title={`${settings.companyName} office location`}

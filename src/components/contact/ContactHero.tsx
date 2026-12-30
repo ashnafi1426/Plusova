@@ -98,13 +98,13 @@ export function ContactHero({
 
           {/* Right column: Proportional square logo/studio frame */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-[24px] border-2 border-gold-500/60 bg-ink-900 shadow-[0_20px_60px_rgba(92,198,214,0.18)] sm:max-w-[360px]">
+            <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden rounded-[24px] border-2 border-gold-500/60 bg-ink-900 shadow-[0_20px_60px_rgba(92,198,214,0.18)] sm:max-w-[300px] lg:max-w-[360px]">
               <CloudinaryImage
                 src={imageUrl}
                 alt="Plusova Media Solution studio"
                 fill
                 loading="eager"
-                sizes="(max-width: 640px) 320px, 360px"
+                sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 360px"
                 className="object-cover object-center"
               />
             </div>

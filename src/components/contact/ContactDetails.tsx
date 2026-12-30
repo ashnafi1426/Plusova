@@ -26,6 +26,7 @@ export function ContactDetails({
   tiktokUrl,
 }: ContactDetailsProps) {
   const cleanWa = whatsappNumber.replace(/[^\d]/g, "");
+  const cleanTg = telegramHandle.replace(/^@/, "");
   const waText = encodeURIComponent("Hello Plusova, I would like to ask about...");
 
   return (
@@ -80,7 +81,7 @@ export function ContactDetails({
               Telegram
             </span>
             <a
-              href={`https://t.me/+${cleanWa}`}
+              href={`https://t.me/${cleanTg}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center text-body font-semibold text-ink-900 hover:text-gold-700 hover:underline"
@@ -125,8 +126,8 @@ export function ContactDetails({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-        <Button asChild variant="secondary" size="md" className="w-full sm:w-auto">
+      <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+        <Button asChild variant="secondary" size="md" className="w-full">
           <a
             href={`https://wa.me/${cleanWa}?text=${waText}`}
             target="_blank"
@@ -136,9 +137,9 @@ export function ContactDetails({
             Chat on WhatsApp
           </a>
         </Button>
-        <Button asChild variant="secondary" size="md" className="w-full sm:w-auto">
+        <Button asChild variant="secondary" size="md" className="w-full">
           <a
-            href={`https://t.me/+${cleanWa}`}
+            href={`https://t.me/${cleanTg}`}
             target="_blank"
             rel="noopener noreferrer"
           >
