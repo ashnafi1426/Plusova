@@ -8,7 +8,7 @@ interface TestimonialsHeroProps {
 }
 
 export function TestimonialsHero({
-  imageUrl = "/uploads/projects/1798483821677-123e077f.png",
+  imageUrl = "/brand/plusova-yt-banner.jpg",
 }: TestimonialsHeroProps) {
   return (
     <>

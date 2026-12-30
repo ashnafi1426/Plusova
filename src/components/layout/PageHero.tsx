@@ -15,7 +15,7 @@ interface PageHeroProps {
 export function PageHero({
   title,
   subtitle,
-  imageUrl = "/uploads/site/about-studio.jpg",
+  imageUrl = "/brand/plusova-yt-banner.jpg",
   imagePosition = "50% 25%",
   children,
 }: PageHeroProps) {

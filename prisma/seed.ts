@@ -79,7 +79,7 @@ export async function main(): Promise<void> {
       audience: "Ethiopian businesses ready to look credible online and turn visitors into enquiries.",
       startingPrice: null,
       iconName: "Globe",
-      imageUrl: "/uploads/projects/yt-3lJndplF3p0.jpg",
+      imageUrl: "/brand/service-website.svg",
       faq: [
         {
           question: "What kind of websites do you build?",
@@ -104,7 +104,7 @@ export async function main(): Promise<void> {
       audience: "Startups and growing companies that want a consistent, memorable visual identity.",
       startingPrice: null,
       iconName: "Palette",
-      imageUrl: "/uploads/projects/yt-7TkshvV4JiA.jpg",
+      imageUrl: "/brand/service-branding.svg",
       faq: [
         {
           question: "What is included in a branding package?",
@@ -125,7 +125,7 @@ export async function main(): Promise<void> {
       audience: "Businesses wanting consistent visibility and real customer growth on TikTok, YouTube, and Telegram.",
       startingPrice: null,
       iconName: "TrendingUp",
-      imageUrl: "/uploads/projects/yt-0-vwsvUpjbA.jpg",
+      imageUrl: "/brand/service-marketing.svg",
       faq: [
         {
           question: "Which platforms do you focus on?",
@@ -150,7 +150,7 @@ export async function main(): Promise<void> {
       audience: "Entrepreneurs and teams who want practical skills to grow their own business.",
       startingPrice: null,
       iconName: "Users",
-      imageUrl: "/uploads/projects/yt-oD7zmR7CMfw.jpg",
+      imageUrl: "/brand/service-training.svg",
       faq: [
         {
           question: "How do I join the next training session?",

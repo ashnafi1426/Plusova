@@ -41,7 +41,7 @@ export default async function ContactPage() {
       <ContactHero
         whatsappNumber={settings.whatsappNumber}
         telegramHandle={settings.telegramHandle}
-        imageUrl="/uploads/services/video-editing-post.jpg"
+        imageUrl="/brand/plusova-yt-avatar.jpg"
       />
 
       <Section variant="white" className="pb-28 lg:pb-[100px]">

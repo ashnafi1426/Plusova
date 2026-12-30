@@ -19,8 +19,8 @@ export function ServicesPreview({ services }: { services: ServicePreviewData[] }
     <Section variant="white">
       <SectionHeading
         eyebrow="Explore our services"
-        title="Everything your brand needs on video"
-        subtitle="Take one service, or hand us the whole job from first idea to final post."
+        title="Services built to grow your business"
+        subtitle="Pick one service or combine several, to fit what your business needs."
       />
       <ul className="mt-8 grid grid-cols-1 gap-x-16 gap-y-7 sm:mt-12 sm:gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-y-14">
         {services.slice(0, 8).map((service) => {

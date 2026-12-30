@@ -12,7 +12,7 @@ interface ContactHeroProps {
 export function ContactHero({
   whatsappNumber,
   telegramHandle,
-  imageUrl = "/uploads/services/video-editing-post.jpg",
+  imageUrl = "/brand/plusova-yt-avatar.jpg",
 }: ContactHeroProps) {
   const cleanWa = whatsappNumber.replace(/[^\d]/g, "");
   const cleanTg = telegramHandle.replace(/^@/, "");

@@ -8,13 +8,13 @@ interface ServicesHeroProps {
 }
 
 const METRICS = [
-  { value: "50+", label: "Projects delivered", star: false },
-  { value: "30+", label: "Happy clients", star: false },
+  { value: "37K+", label: "TikTok followers", star: false },
+  { value: "221K+", label: "TikTok likes", star: false },
   { value: "5.0", label: "Client rating", star: true },
 ] as const;
 
 export function ServicesHero({
-  imageUrl = "/uploads/services/commercial-video.jpg",
+  imageUrl = "/uploads/projects/yt-3lJndplF3p0.jpg",
 }: ServicesHeroProps) {
   return (
     <>

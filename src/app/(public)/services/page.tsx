@@ -25,42 +25,31 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Our Services",
   description:
-    "Social media management, commercial video production, on-location filming, gimbal video, and post-production for Ethiopian brands.",
+    "Website design and development, branding, digital marketing, and business training for Ethiopian businesses by Plusova Media Solution.",
   path: "/services",
 });
 
 const COMPARISON_FEATURES = [
-  "Strategy & Creative Briefing",
-  "Content Production",
-  "Video Shooting & Editing",
-  "Posting & Community Management",
-  "Monthly Performance Reporting",
+  "Strategy & Research",
+  "Brand & Visual Identity",
+  "Website & Mobile Experience",
+  "Social Media & Short Video",
+  "Business Training & Growth",
 ] as const;
 
 function hasFeature(slug: string, feature: (typeof COMPARISON_FEATURES)[number]): boolean {
-  if (slug === "full-package") return true;
-  if (feature === "Strategy & Creative Briefing") return true;
-  if (feature === "Content Production") {
-    return [
-      "commercial-and-brand-video",
-      "on-location-filming",
-      "social-media-management",
-      "gimbal-and-stabilized-video",
-    ].includes(slug);
+  if (feature === "Strategy & Research") return true;
+  if (feature === "Brand & Visual Identity") {
+    return ["branding-and-creative-identity", "website-design-and-development"].includes(slug);
   }
-  if (feature === "Video Shooting & Editing") {
-    return [
-      "commercial-and-brand-video",
-      "on-location-filming",
-      "gimbal-and-stabilized-video",
-      "video-editing-and-post-production",
-    ].includes(slug);
+  if (feature === "Website & Mobile Experience") {
+    return slug === "website-design-and-development";
   }
-  if (feature === "Posting & Community Management") {
-    return slug === "social-media-management";
+  if (feature === "Social Media & Short Video") {
+    return ["digital-marketing", "branding-and-creative-identity"].includes(slug);
   }
-  if (feature === "Monthly Performance Reporting") {
-    return ["social-media-management", "commercial-and-brand-video"].includes(slug);
+  if (feature === "Business Training & Growth") {
+    return ["business-training", "digital-marketing"].includes(slug);
   }
   return false;
 }
@@ -88,7 +77,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <ServicesHero imageUrl="/uploads/services/commercial-video.jpg" />
+      <ServicesHero imageUrl="/uploads/projects/yt-3lJndplF3p0.jpg" />
 
       {/* Alternating Service Rows */}
       <Section variant="white" >

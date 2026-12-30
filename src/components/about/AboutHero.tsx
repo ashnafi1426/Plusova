@@ -17,10 +17,10 @@ interface AboutHeroProps {
 }
 
 const STATS = [
-  { Icon: Play, value: "200+", label: "videos delivered" },
-  { Icon: Users, value: "50+", label: "Ethiopian brands" },
-  { Icon: Star, value: "4.9/5", label: "client rating" },
-  { Icon: BarChart3, value: "3+", label: "years of experience" },
+  { Icon: Users, value: "37K+", label: "TikTok followers" },
+  { Icon: Star, value: "221K+", label: "TikTok likes" },
+  { Icon: Play, value: "1K+", label: "YouTube subscribers" },
+  { Icon: BarChart3, value: "1.2K+", label: "Telegram members" },
 ] as const;
 
 const PILLARS = [
@@ -28,47 +28,47 @@ const PILLARS = [
     Icon: Target,
     title: "Our mission",
     description:
-      "To help Ethiopian businesses grow through powerful, authentic video and social media content.",
+      "To help Ethiopian businesses reach more customers through websites, branding, and digital marketing.",
   },
   {
     Icon: Video,
     title: "What we do",
     description:
-      "We plan, film, edit and post engaging videos for TikTok, Instagram and other social platforms.",
+      "We build modern websites, craft memorable brand identities, and grow your audience on TikTok and YouTube.",
   },
   {
     Icon: Users,
     title: "Why choose us",
     description:
-      "We understand the local market, create real results, and treat your business like our own.",
+      "We understand the Ethiopian market in Addis Ababa and deliver practical, results-driven solutions.",
   },
 ] as const;
 
 const PROCESS = [
   {
     step: "1",
-    title: "Plan",
-    description: "We learn about your business goals and create a strategy.",
+    title: "Research",
+    description: "We study your product, your customers, and your market.",
   },
   {
     step: "2",
-    title: "Film",
-    description: "We shoot high-quality, authentic content.",
+    title: "Brand",
+    description: "We build a look and message customers recognise and trust.",
   },
   {
     step: "3",
-    title: "Edit",
-    description: "We turn the footage into scroll-stopping videos.",
+    title: "Website",
+    description: "We create a modern website where customers can find and contact you.",
   },
   {
     step: "4",
-    title: "Post",
-    description: "We publish and help you grow your audience.",
+    title: "Promote",
+    description: "We grow your reach across TikTok, YouTube, Instagram, and Telegram.",
   },
 ] as const;
 
 export function AboutHero({
-  imageUrl = "/uploads/site/about-studio.jpg",
+  imageUrl = "/brand/plusova-yt-banner.jpg",
 }: AboutHeroProps) {
   return (
     <>
