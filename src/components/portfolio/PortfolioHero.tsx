@@ -92,24 +92,22 @@ export function PortfolioHero({ tiktokUrl }: PortfolioHeroProps) {
             </ul>
           </div>
 
-          {/* Right column: 3 vertical real-world showcase cards */}
+          {/* Right column: 3 landscape showcase cards */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-3 items-center gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
               {SHOWCASE_CARDS.map((card) => (
                 <a
                   key={card.src}
                   href="#portfolio-grid"
-                  className={`group relative block overflow-hidden rounded-[14px] border border-white/15 bg-ink-900 shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:border-gold-500/60 sm:rounded-[18px] ${
-                    card.tall ? "aspect-[9/17] sm:aspect-[9/16]" : "aspect-[9/15] sm:aspect-[9/14.5]"
-                  }`}
+                  className="group relative block aspect-[16/10] overflow-hidden rounded-[14px] border border-white/15 bg-ink-900 shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:border-gold-500/60 sm:aspect-[4/3] sm:rounded-[18px]"
                 >
                   <CloudinaryImage
                     src={card.src}
                     alt={card.alt}
                     fill
                     loading="eager"
-                    sizes="(max-width: 640px) 32vw, 240px"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, 260px"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"
@@ -117,11 +115,11 @@ export function PortfolioHero({ tiktokUrl }: PortfolioHeroProps) {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 inline-flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/75 bg-black/40 text-white backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 sm:h-12 sm:w-12"
+                    className="absolute left-1/2 top-1/2 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/75 bg-black/40 text-white backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 sm:h-11 sm:w-11"
                   >
                     <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" />
                   </span>
-                  <p className="absolute inset-x-2 bottom-2 truncate text-[11px] font-bold text-white sm:inset-x-3 sm:bottom-3 sm:text-small">
+                  <p className="absolute inset-x-3 bottom-2.5 truncate text-xs font-bold text-white sm:bottom-3 sm:text-small">
                     {card.label}
                   </p>
                 </a>

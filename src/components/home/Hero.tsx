@@ -181,8 +181,34 @@ export function Hero({ services, videoUrl }: HeroProps) {
             </ul>
           </div>
 
-          {/* Right column: 3-phone TikTok & Reels showcase */}
-          <div className="relative z-10 mx-auto h-[320px] w-full max-w-[390px] sm:h-[420px] sm:max-w-[520px] lg:col-span-6 lg:h-[520px] lg:max-w-none">
+          {/* Right column: Responsive mobile showcase + desktop 3-phone showcase */}
+          <div className="lg:col-span-6">
+            {/* Mobile & tablet clean landscape showcase (zero cropping) */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[18px] border-2 border-gold-500/60 bg-[#053540] shadow-[0_14px_40px_rgba(92,198,214,0.2)]">
+                <CloudinaryImage
+                  src="/brand/service-website.svg"
+                  alt="Plusova Media Solution — Website design and development"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[18px] border-2 border-gold-500/60 bg-[#053540] shadow-[0_14px_40px_rgba(92,198,214,0.2)]">
+                <CloudinaryImage
+                  src="/uploads/projects/yt-0-vwsvUpjbA.jpg"
+                  alt="Plusova Media Solution — Business growth and digital marketing"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* Desktop 3-phone showcase */}
+            <div className="relative z-10 hidden h-[520px] w-full lg:block">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute left-1/2 top-1/2 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold-500/20 shadow-[0_0_90px_rgba(227,169,60,0.2)]"
@@ -256,13 +282,14 @@ export function Hero({ services, videoUrl }: HeroProps) {
                 key={className}
                 aria-hidden="true"
                 className={cn(
-                  "absolute z-30 inline-flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-gold-400 to-gold-500 text-ink-900 shadow-[0_8px_24px_rgba(227,169,60,0.45)] sm:h-11 sm:w-11 lg:h-12 lg:w-12 lg:rounded-[14px]",
+                  "absolute z-30 inline-flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-gold-400 to-gold-500 text-ink-900 shadow-[0_8px_24px_rgba(92,198,214,0.45)] sm:h-11 sm:w-11 lg:h-12 lg:w-12 lg:rounded-[14px]",
                   className
                 )}
               >
                 <Icon className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" strokeWidth={2.2} />
               </span>
             ))}
+            </div>
           </div>
         </div>
 
