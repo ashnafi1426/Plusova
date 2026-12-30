@@ -139,6 +139,11 @@ model TeamMember {
   role         String
   bio          String   @db.Text
   photoUrl     String
+  phone        String?
+  email        String?
+  tiktokUrl    String?
+  portfolioUrl String?
+  telegramUrl  String?
   linkedinUrl  String?
   instagramUrl String?
   sortOrder    Int      @default(0)

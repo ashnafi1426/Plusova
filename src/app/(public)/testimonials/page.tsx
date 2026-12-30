@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import { TestimonialsHero } from "@/components/testimonials/TestimonialsHero";
 import { FinalCta } from "@/components/home/FinalCta";
 import { ProofStrip } from "@/components/home/ProofStrip";
 import { TestimonialsGrid } from "@/components/testimonials/TestimonialsGrid";
@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Client Stories",
   description:
-    "Real feedback from Ethiopian brands and business owners who grow on TikTok and Instagram with Key Digital Marketing.",
+    "Real feedback from Ethiopian brands and business owners who grow with Plusova Media Solution.",
   path: "/testimonials",
 });
 
@@ -29,20 +29,17 @@ export default async function TestimonialsPage() {
 
   return (
     <>
-      <PageHero
-        title="Client stories"
-        subtitle="What business owners say about working with us."
-        imageUrl="/brand/page-testimonials.jpg"
-        imagePosition="50% 18%"
-      />
+      <TestimonialsHero imageUrl="/brand/plusova-yt-banner.jpg" />
 
-      {testimonials.length > 0 ? (
-        <TestimonialsGrid testimonials={testimonials} />
-      ) : (
-        <section className="py-16 text-center">
-          <p className="text-body text-ink-700">Client testimonials coming soon.</p>
-        </section>
-      )}
+      <div id="testimonials-grid" className="scroll-mt-20">
+        {testimonials.length > 0 ? (
+          <TestimonialsGrid testimonials={testimonials} />
+        ) : (
+          <section className="py-16 text-center">
+            <p className="text-body text-ink-700">Client testimonials coming soon.</p>
+          </section>
+        )}
+      </div>
 
       <ProofStrip stats={proofStats} variant="muted" />
       <FinalCta settings={settings} title="Ready to be our next success story?" />

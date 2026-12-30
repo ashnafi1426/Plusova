@@ -1,14 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Industry } from "@prisma/client";
 import { Play } from "lucide-react";
-import { LazyVideo } from "@/components/ui/lazy-video";
 import { cloudinaryImageLoader } from "@/lib/cloudinary-loader";
 import { formatIndustry } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export interface PublicProjectCardData {
   id: string;
@@ -31,57 +28,49 @@ interface VideoCardProps {
 }
 
 export function VideoCard({ project, onPlay }: VideoCardProps) {
-  const [isScreenshot, setIsScreenshot] = useState(false);
   const caseStudyHref = `/portfolio/${project.slug}`;
+  const tiktokHandle = project.results?.find((r) => r.label === "TikTok")?.value;
+  const followers = project.results?.find((r) => r.label === "Followers")?.value;
   const frame =
-    "relative block aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2";
+    "relative block aspect-[9/19] w-full overflow-hidden rounded-[16px] border border-ink-200 bg-white transition-all duration-300 group-hover:border-gold-500 group-hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2";
 
   return (
-    <article className="group">
-      {project.videoUrl ? (
-        <button
-          type="button"
-          onClick={() => onPlay(project)}
-          aria-label={`Play ${project.title}`}
-          className={frame}
-        >
-          <LazyVideo
-            src={project.videoUrl}
-            poster={project.posterUrl}
-            muted
-            aria-hidden="true"
-            tabIndex={-1}
-            className="h-full w-full object-cover"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-pill bg-gold-500 text-ink-900 transition-transform duration-200 group-hover:scale-110"
-          >
-            <Play className="ml-0.5 h-5 w-5 fill-current" />
-          </span>
-        </button>
-      ) : (
-        <Link href={caseStudyHref} aria-label={`View ${project.title}`} className={frame}>
-          {/* Phone screenshots of a client's profile are cropped to the video grid, hiding contact details */}
+    <article className="group flex flex-col">
+      <div className={frame}>
+        <Link href={caseStudyHref} aria-label={`View ${project.title}`} className="block h-full w-full">
           <Image
             loader={cloudinaryImageLoader}
             src={project.posterUrl}
-            alt=""
+            alt={project.clientName}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-            onLoad={(e) => {
-              const { naturalWidth, naturalHeight } = e.currentTarget;
-              setIsScreenshot(naturalHeight > naturalWidth * 1.9);
-            }}
-            className={cn(
-              "object-cover",
-              isScreenshot
-                ? "origin-bottom scale-[1.3] object-bottom"
-                : "transition-transform duration-300 group-hover:scale-[1.03]"
-            )}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+            className="object-contain object-top transition-transform duration-300 group-hover:scale-[1.02]"
           />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-transparent p-4 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <p className="truncate text-base font-bold text-white">{project.clientName}</p>
+            {tiktokHandle ? (
+              <p className="mt-0.5 truncate text-small font-medium text-gold-400">
+                {tiktokHandle}
+                {followers ? ` · ${followers}` : ""}
+              </p>
+            ) : null}
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-gold-400">
+              View Case Study →
+            </p>
+          </div>
         </Link>
-      )}
+
+        {project.videoUrl ? (
+          <button
+            type="button"
+            onClick={() => onPlay(project)}
+            aria-label={`Play ${project.title}`}
+            className="absolute bottom-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-pill bg-gold-500 text-ink-900 shadow-md transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          >
+            <Play className="ml-0.5 h-5 w-5 fill-current" />
+          </button>
+        ) : null}
+      </div>
 
       <div className="mt-2 px-2 text-center">
         <h3 className="text-body font-bold lg:text-lg">

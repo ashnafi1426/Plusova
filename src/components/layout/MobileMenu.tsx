@@ -100,9 +100,9 @@ export function MobileMenu({
         >
           <Image
             src="/brand/logo-white.svg"
-            alt="Key Digital Marketing"
-            width={144}
-            height={48}
+            alt="Plusova Media Solution"
+            width={160}
+            height={42}
             className="h-10 w-auto"
           />
         </Link>

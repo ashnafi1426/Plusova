@@ -65,7 +65,7 @@ export function Header({ phonePrimary, onMobileMenuChange }: HeaderProps) {
         <div className="mx-auto flex h-20 w-full max-w-container items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            aria-label="Key Digital Marketing Home"
+            aria-label="Plusova Media Solution Home"
             className="inline-flex min-h-[44px] items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
           >
             <BrandLogo variant="dark" />
@@ -105,16 +105,18 @@ export function Header({ phonePrimary, onMobileMenuChange }: HeaderProps) {
             >
               {phonePrimary}
             </a>
-            <Button asChild variant="secondary" size="md" className="h-11 rounded-[10px] border-2 border-ink-900 bg-transparent px-3 hover:bg-ink-900 min-[360px]:px-4 hover:text-white sm:px-6">
-              <Link
-                href="/contact"
-                prefetch
-                onMouseEnter={() => router.prefetch("/contact")}
-                onFocus={() => router.prefetch("/contact")}
-              >
-                Get a quote
-              </Link>
-            </Button>
+            <div className="hidden lg:inline-flex">
+              <Button asChild variant="primary" size="md">
+                <Link
+                  href="/contact"
+                  prefetch
+                  onMouseEnter={() => router.prefetch("/contact")}
+                  onFocus={() => router.prefetch("/contact")}
+                >
+                  Get a quote
+                </Link>
+              </Button>
+            </div>
 
             <button
               type="button"

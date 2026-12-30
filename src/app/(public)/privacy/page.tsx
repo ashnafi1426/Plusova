@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Key Digital Marketing collects, uses, stores, and deletes your contact information and cookie preferences.",
+    "How Plusova Media Solution collects, uses, stores, and deletes your contact information and cookie preferences.",
   path: "/privacy",
 });
 
@@ -19,7 +19,7 @@ export default async function PrivacyPage() {
   return (
     <Section variant="white">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
-      <div className="max-w-3xl space-y-8">
+      <div className="max-w-3xl space-y-6 sm:space-y-8">
         <div>
           <h1 className="text-h1 text-ink-900">Privacy Policy</h1>
           <p className="mt-3 text-body text-ink-700">

@@ -74,7 +74,7 @@ export function AdminTopbar({ userName, userEmail, role }: AdminTopbarProps) {
         </h2>
         <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:inline-flex">
           <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Key Digital Marketing
+          Plusova Media Solution
         </span>
       </div>
 

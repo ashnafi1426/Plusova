@@ -12,25 +12,24 @@ interface AboutPreviewProps {
   children?: ReactNode;
 }
 
-export function AboutPreview({ imageUrl, title, text, founder, variant = "muted", children }: AboutPreviewProps) {
+export function AboutPreview({ title, text, founder, variant = "muted", children }: AboutPreviewProps) {
   return (
     <Section variant={variant}>
-      <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
         <Reveal>
           <PhotoDuo
-            back={{ src: "/brand/hero.jpg", alt: "A Key Digital videographer filming with a camera" }}
-            front={{ src: imageUrl, alt: "The Key Digital Marketing team" }}
+            back={{ src: "/brand/plusova-yt-banner.jpg", alt: "Plusova Media Solution business growth banner" }}
           />
         </Reveal>
         <Reveal>
           <p className="text-small font-bold uppercase tracking-[0.06em] text-gold-700">
-            Welcome to Key Digital
+            Welcome to Plusova
           </p>
           <h2 className="mt-4 text-h2 text-balance text-ink-900">{title}</h2>
           <p className="mt-5 text-body text-ink-700">{text}</p>
           {children}
           <blockquote className="mt-6 border-l-[3px] border-gold-500 pl-5 text-lg italic leading-7 text-ink-700">
-            Content is the new currency.
+            We grow your business — with a website, strong brand, and digital marketing.
           </blockquote>
           {founder ? (
             <div className="mt-7 flex items-center gap-4">

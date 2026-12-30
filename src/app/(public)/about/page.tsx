@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import { AboutHero } from "@/components/about/AboutHero";
 import { FinalCta } from "@/components/home/FinalCta";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { ProofStrip } from "@/components/home/ProofStrip";
@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Who We Are",
   description:
-    "Bruk Yosef founded KEY Digital Marketing to give Ethiopian businesses world-class content and digital presence on TikTok and Instagram Reels.",
+    "Plusova Media Solution is a media company in Addis Ababa helping Ethiopian businesses grow with websites, branding, and digital marketing.",
   path: "/about",
 });
 
@@ -31,22 +31,18 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero
-        title="Who we are"
-        subtitle="A video and social media team that wants Ethiopian businesses to look as good online as they are in person."
-        imageUrl="/brand/page-about.jpg" imagePosition="50% 4%"
-      />
+      <AboutHero imageUrl={settings.aboutImageUrl ?? "/brand/plusova-yt-banner.jpg"} />
 
       <AboutPreview
         variant="white"
-        imageUrl={settings.aboutImageUrl ?? "/uploads/site/about-studio.jpg"}
-        title="Founded by Bruk Yosef to help local brands stand out"
-        text="Bruk Yosef founded KEY Digital Marketing with one vision: give Ethiopian businesses the same world-class content and digital presence that global brands command."
+        imageUrl={settings.aboutImageUrl ?? "/brand/plusova-yt-banner.jpg"}
+        title="Helping Ethiopian businesses reach more customers"
+        text="Plusova Media Solution was built in Addis Ababa to help Ethiopian businesses grow through modern websites, strong brand identity, and results-driven digital marketing."
         founder={team[0]}
       >
         <p className="mt-4 text-body text-ink-700">
-          The team brings together videography, post-production and social strategy, so one
-          crew takes your video from idea to published post on TikTok and Instagram Reels.
+          From research and logo design to web development, social media content, and
+          practical business training, our team helps your brand stand out online.
         </p>
       </AboutPreview>
 
@@ -60,7 +56,7 @@ export default async function AboutPage() {
             title="Meet the team"
             subtitle="The creative minds behind your production, editing, and growth."
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {team.map((member) => (
               <TeamCard key={member.id} member={member} />
             ))}

@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 
-// TODO: Complete PWA icons and metadata in later prompts.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Key Digital Marketing",
-    short_name: "Key Digital",
-    description: "Digital marketing agency in Ethiopia.",
+    name: "Plusova Media Solution",
+    short_name: "Plusova",
+    description:
+      "Websites, branding, digital marketing, and business training for Ethiopian businesses.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#D9A441",
+    background_color: "#F6F2E9",
+    theme_color: "#0A5666",
     icons: [
       {
         src: "/brand/icon.svg",

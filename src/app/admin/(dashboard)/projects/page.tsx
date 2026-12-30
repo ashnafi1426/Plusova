@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { CheckCircle2, FileEdit, FolderKanban, Plus } from "lucide-react";
+import { CheckCircle2, FileEdit, FolderKanban } from "lucide-react";
+import { AdminCreateModal } from "@/components/admin/AdminCreateModal";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminFilterToolbar, AdminRowActions, DataTable } from "@/components/admin/DataTable";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { formatIndustry } from "@/lib/seo";
 import { listAdminProjects } from "@/server/projects";
+import { listAdminServices } from "@/server/services";
 import { requirePageUser } from "@/lib/auth";
 
 export default async function AdminProjectsPage({
@@ -23,7 +23,11 @@ export default async function AdminProjectsPage({
   searchParams: Promise<{ search?: string; status?: string; sort?: string }>;
 }) {
   await requirePageUser();
-  const [projects, sp] = await Promise.all([listAdminProjects(), searchParams]);
+  const [projects, services, sp] = await Promise.all([
+    listAdminProjects(),
+    listAdminServices(),
+    searchParams,
+  ]);
 
   const search = sp.search?.trim().toLowerCase() ?? "";
   const statusFilter = sp.status ?? "";
@@ -92,12 +96,13 @@ export default async function AdminProjectsPage({
         initialFilter={statusFilter}
         initialSort={sort}
         action={
-          <Button asChild variant="primary" size="md" className="h-10 rounded-xl px-4">
-            <Link href="/admin/projects/new" className="inline-flex items-center gap-1.5">
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add project
-            </Link>
-          </Button>
+          <AdminCreateModal
+            kind="project"
+            buttonLabel="Add project"
+            title="Add Portfolio Project"
+            description="Create a new 9:16 video case study. Enable both Client Permission and Published to make it live."
+            services={services.map((s) => ({ id: s.id, name: s.name }))}
+          />
         }
       />
 

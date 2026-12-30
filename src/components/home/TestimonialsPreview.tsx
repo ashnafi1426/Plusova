@@ -31,12 +31,12 @@ export function TestimonialsPreview({ testimonials }: { testimonials: Testimonia
     <>
       {spotlight?.videoUrl ? (
         <Section variant="dark">
-          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 md:grid-cols-2 lg:gap-16">
             <figure>
-              <blockquote className="font-heading text-2xl font-semibold leading-snug text-white lg:text-[32px]">
+              <blockquote className="font-heading text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-[32px]">
                 &ldquo;{spotlight.quote}&rdquo;
               </blockquote>
-              <figcaption className="mt-7 text-body text-ink-200">
+              <figcaption className="mt-6 text-body text-ink-200 sm:mt-7">
                 <span className="block font-heading text-lg font-semibold text-white">{spotlight.personName}</span>
                 {spotlight.role}, {spotlight.businessName}
               </figcaption>
@@ -51,9 +51,9 @@ export function TestimonialsPreview({ testimonials }: { testimonials: Testimonia
               <span aria-hidden="true" className="absolute inset-0 bg-ink-900/35" />
               <span
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 inline-flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold-500 text-ink-900 transition-transform duration-200 group-hover:scale-110 lg:h-24 lg:w-24"
+                className="absolute left-1/2 top-1/2 inline-flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold-500 text-ink-900 transition-transform duration-200 group-hover:scale-110 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
               >
-                <Play className="ml-1 h-9 w-9 fill-current" />
+                <Play className="ml-1 h-7 w-7 fill-current sm:h-9 sm:w-9" />
               </span>
             </button>
           </div>
@@ -74,11 +74,11 @@ export function TestimonialsPreview({ testimonials }: { testimonials: Testimonia
       {cards.length > 0 ? (
         <Section variant="muted">
           <SectionHeading eyebrow="Client reviews" title="What clients say" />
-          <div className="mx-auto mt-10 flex max-w-[1000px] flex-wrap justify-center gap-6 lg:mt-14 lg:gap-8">
+          <div className="mx-auto mt-8 flex max-w-[1000px] flex-wrap justify-center gap-5 sm:mt-10 sm:gap-6 lg:mt-14 lg:gap-8">
             {cards.map((item) => (
               <Reveal key={item.id} className="w-full md:w-[calc(50%-1rem)]">
-                <figure className="flex h-full flex-col rounded-[10px] bg-white p-7 shadow-[0_10px_40px_rgba(17,17,17,0.08)] lg:p-9">
-                  <span aria-hidden="true" className="h-10 font-heading text-[80px] font-black leading-none text-gold-300">
+                <figure className="flex h-full flex-col rounded-[10px] bg-white p-5 shadow-[0_10px_40px_rgba(17,17,17,0.08)] sm:p-7 lg:p-9">
+                  <span aria-hidden="true" className="h-8 font-heading text-[60px] font-black leading-none text-gold-300 sm:h-10 sm:text-[80px]">
                     &ldquo;
                   </span>
                   <blockquote className="mt-3 flex-1 text-body text-ink-700 lg:text-lg lg:leading-8">{item.quote}</blockquote>

@@ -21,7 +21,7 @@ export function AdminPageHeader({
           </h1>
           <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 px-2.5 py-0.5 text-xs font-semibold text-gold-700">
             <Building2 className="h-3 w-3" aria-hidden="true" />
-            Key Digital Marketing
+            Plusova Media Solution
           </span>
         </div>
         <p className="text-small text-ink-500">{description}</p>

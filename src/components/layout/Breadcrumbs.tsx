@@ -49,7 +49,7 @@ export function Breadcrumbs({ items, baseUrl }: BreadcrumbsProps) {
                 ) : (
                   <span
                     aria-current={isLast ? "page" : undefined}
-                    className="font-semibold text-ink-900"
+                    className="min-w-0 break-words font-semibold text-ink-900"
                   >
                     {item.label}
                   </span>

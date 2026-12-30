@@ -189,7 +189,7 @@ export function ContactForm({
       <form
         onSubmit={handleSubmit(onSubmit)}
         noValidate
-        className="space-y-5 rounded-card border border-ink-200 bg-white p-6 shadow-soft sm:p-8"
+        className="space-y-5 rounded-card border border-ink-200 bg-white p-4 shadow-soft sm:p-8"
       >
         <div>
           <h2 className="text-h2 text-ink-900">Request a quote</h2>
@@ -257,13 +257,13 @@ export function ContactForm({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="enquiry-service">Service</Label>
             <Select
               value={selectedServiceId}
               onValueChange={(val) => setValue("serviceId", val)}
             >
-              <SelectTrigger id="enquiry-service" className="mt-1.5">
+              <SelectTrigger id="enquiry-service" className="mt-1.5 w-full">
                 <SelectValue placeholder="Choose a service" />
               </SelectTrigger>
               <SelectContent>
@@ -276,7 +276,7 @@ export function ContactForm({
             </Select>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <Label htmlFor="enquiry-budget">Monthly budget (optional)</Label>
             <Select
               value={selectedBudget}
@@ -284,7 +284,7 @@ export function ContactForm({
                 setValue("budgetRange", val as (typeof BUDGET_RANGES)[number])
               }
             >
-              <SelectTrigger id="enquiry-budget" className="mt-1.5">
+              <SelectTrigger id="enquiry-budget" className="mt-1.5 w-full">
                 <SelectValue placeholder="Select budget range" />
               </SelectTrigger>
               <SelectContent>
@@ -317,7 +317,7 @@ export function ContactForm({
           ) : null}
         </div>
 
-        <div>
+        <div className="max-w-full overflow-x-auto">
           <div ref={turnstileRef} />
           {errors.turnstileToken ? (
             <p className="mt-1 text-small text-danger">

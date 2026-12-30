@@ -43,24 +43,24 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FadeIn, StaggerItem, StaggerList } from "@/components/ui/motion";
 
 const GOLD_SWATCHES = [
-  { name: "gold-50", hex: "#FDF9EE", cls: "bg-gold-50 text-ink-900" },
-  { name: "gold-100", hex: "#F9EFD4", cls: "bg-gold-100 text-ink-900" },
-  { name: "gold-200", hex: "#F2DDA8", cls: "bg-gold-200 text-ink-900" },
-  { name: "gold-300", hex: "#EAC673", cls: "bg-gold-300 text-ink-900" },
-  { name: "gold-400", hex: "#E1B24F", cls: "bg-gold-400 text-ink-900" },
-  { name: "gold-500", hex: "#D9A441", cls: "bg-gold-500 text-ink-900" },
-  { name: "gold-600", hex: "#B88428", cls: "bg-gold-600 text-white" },
-  { name: "gold-700", hex: "#946520", cls: "bg-gold-700 text-white" },
-  { name: "gold-800", hex: "#78511F", cls: "bg-gold-800 text-white" },
-  { name: "gold-900", hex: "#63431E", cls: "bg-gold-900 text-white" },
+  { name: "gold-50 (cream)", hex: "#F6F2E9", cls: "bg-gold-50 text-ink-900" },
+  { name: "gold-100", hex: "#E4F4F7", cls: "bg-gold-100 text-ink-900" },
+  { name: "gold-200", hex: "#BFE3EA", cls: "bg-gold-200 text-ink-900" },
+  { name: "gold-300", hex: "#8ED4E0", cls: "bg-gold-300 text-ink-900" },
+  { name: "gold-400", hex: "#72CEDC", cls: "bg-gold-400 text-ink-900" },
+  { name: "gold-500 (aqua)", hex: "#5CC6D6", cls: "bg-gold-500 text-ink-900" },
+  { name: "gold-600", hex: "#35A9BC", cls: "bg-gold-600 text-white" },
+  { name: "gold-700 (logo teal)", hex: "#0A5666", cls: "bg-gold-700 text-white" },
+  { name: "gold-800", hex: "#084452", cls: "bg-gold-800 text-white" },
+  { name: "gold-900", hex: "#052E38", cls: "bg-gold-900 text-white" },
 ];
 
 const NEUTRAL_SWATCHES = [
-  { name: "ink-900", hex: "#111111", cls: "bg-ink-900 text-white" },
-  { name: "ink-700", hex: "#404040", cls: "bg-ink-700 text-white" },
-  { name: "ink-500", hex: "#737373", cls: "bg-ink-500 text-white" },
-  { name: "ink-200", hex: "#E5E5E5", cls: "bg-ink-200 text-ink-900" },
-  { name: "ink-50", hex: "#F8F8F8", cls: "bg-ink-50 text-ink-900 border border-ink-200" },
+  { name: "ink-900", hex: "#063B47", cls: "bg-ink-900 text-white" },
+  { name: "ink-700", hex: "#154856", cls: "bg-ink-700 text-white" },
+  { name: "ink-500", hex: "#4A6B75", cls: "bg-ink-500 text-white" },
+  { name: "ink-200", hex: "#D0E1E6", cls: "bg-ink-200 text-ink-900" },
+  { name: "ink-50", hex: "#F4F8F9", cls: "bg-ink-50 text-ink-900 border border-ink-200" },
   { name: "white", hex: "#FFFFFF", cls: "bg-white text-ink-900 border border-ink-200" },
   { name: "success", hex: "#15803D", cls: "bg-success text-white" },
   { name: "warning", hex: "#B45309", cls: "bg-warning text-white" },
@@ -78,7 +78,7 @@ export function DesignShowcase() {
         />
         <SectionHeading
           eyebrow="Temporary Preview"
-          title="Key Digital Design System"
+          title="Plusova Design System"
           subtitle="All colours, type scale, buttons, form controls, and layout primitives."
         />
 

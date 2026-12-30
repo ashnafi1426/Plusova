@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Section } from "@/components/ui/section";
-import { PageHero } from "@/components/layout/PageHero";
 import { FinalCta } from "@/components/home/FinalCta";
+import { ServicesHero } from "@/components/services/ServicesHero";
 import { Button } from "@/components/ui/button";
 import { CloudinaryImage } from "@/components/ui/cloudinary-image";
 import { ServiceVisualMockup } from "@/components/services/ServiceVisualMockup";
@@ -88,20 +88,11 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <PageHero
-        title="Our services"
-        subtitle="Choose one service or combine them into a monthly plan, built around what your business needs."
-        imageUrl="/brand/page-services.jpg"
-        imagePosition="50% 12%"
-      >
-        <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
-          <Link href="/contact">Get a free quote</Link>
-        </Button>
-      </PageHero>
+      <ServicesHero imageUrl="/uploads/services/commercial-video.jpg" />
 
       {/* Alternating Service Rows */}
       <Section variant="white" >
-        <div className="space-y-16 lg:space-y-28">
+        <div className="space-y-12 sm:space-y-16 lg:space-y-28">
           {services.map((service, index) => {
             const visualOnRight = index % 2 === 1;
 
@@ -117,7 +108,7 @@ export default async function ServicesPage() {
                   )}
                 >
                   {service.videoUrl ? (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-card border border-ink-200 bg-black shadow-soft">
+                    <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[20px] border border-ink-200 bg-black shadow-soft">
                       <video
                         src={service.videoUrl}
                         poster={service.imageUrl ?? undefined}
@@ -126,17 +117,17 @@ export default async function ServicesPage() {
                         playsInline
                         muted
                         loop
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     </div>
                   ) : service.imageUrl ? (
-                    <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[20px] bg-ink-900">
+                    <div className="relative mx-auto aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-[20px] border border-ink-200 bg-ink-50 shadow-soft sm:aspect-[2/3] sm:max-w-[360px]">
                       <CloudinaryImage
                         src={service.imageUrl}
                         alt={service.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 560px"
-                        className="object-cover object-[50%_20%]"
+                        sizes="(max-width: 640px) 300px, 360px"
+                        className="object-contain"
                       />
                     </div>
                   ) : (

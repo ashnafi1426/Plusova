@@ -5,9 +5,9 @@ import {
   Calendar,
   FolderKanban,
   Mail,
-  Plus,
   TrendingUp,
 } from "lucide-react";
+import { AdminCreateModal } from "@/components/admin/AdminCreateModal";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminRowActions, DataTable } from "@/components/admin/DataTable";
 import { Badge } from "@/components/ui/badge";
@@ -22,13 +22,15 @@ import {
 } from "@/components/ui/table";
 import { getDashboardStats } from "@/server/stats";
 import { listEnquiries } from "@/server/enquiries";
+import { listAdminServices } from "@/server/services";
 import { requirePageUser } from "@/lib/auth";
 
 export default async function AdminDashboardPage() {
   const user = await requirePageUser();
-  const [stats, recent] = await Promise.all([
+  const [stats, recent, services] = await Promise.all([
     getDashboardStats(),
     listEnquiries({ page: 1, pageSize: 5 }),
+    listAdminServices(),
   ]);
 
   const conversionPct = `${(stats.conversionRate * 100).toFixed(1)}%`;
@@ -56,7 +58,7 @@ export default async function AdminDashboardPage() {
             </h1>
             <span className="inline-flex items-center gap-1 rounded-full bg-gold-50 px-2.5 py-0.5 text-xs font-semibold text-gold-700">
               <Building2 className="h-3 w-3" aria-hidden="true" />
-              Key Digital Marketing
+              Plusova Media Solution
             </span>
             <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
               {user.role}
@@ -77,12 +79,13 @@ export default async function AdminDashboardPage() {
           >
             <Link href="/admin/enquiries">View Enquiries</Link>
           </Button>
-          <Button asChild variant="primary" size="md" className="rounded-xl">
-            <Link href="/admin/projects/new" className="inline-flex items-center gap-1.5">
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add project
-            </Link>
-          </Button>
+          <AdminCreateModal
+            kind="project"
+            buttonLabel="Add project"
+            title="Add Portfolio Project"
+            description="Create a new 9:16 video case study. Enable both Client Permission and Published to make it live."
+            services={services.map((s) => ({ id: s.id, name: s.name }))}
+          />
         </div>
       </div>
 

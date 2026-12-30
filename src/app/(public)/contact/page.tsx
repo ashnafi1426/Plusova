@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import { ContactHero } from "@/components/contact/ContactHero";
 import { Section } from "@/components/ui/section";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -38,14 +38,13 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero
-        title="Start a project"
-        subtitle="Tell us about your business and what you need. We will reply with ideas and a clear quote."
-        imageUrl="/brand/page-contact.jpg"
-        imagePosition="50% 6%"
+      <ContactHero
+        whatsappNumber={settings.whatsappNumber}
+        telegramHandle={settings.telegramHandle}
+        imageUrl="/uploads/services/video-editing-post.jpg"
       />
 
-      <Section variant="white">
+      <Section variant="white" className="pb-28 lg:pb-[100px]">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <div className="lg:col-span-5">
             <ContactDetails
@@ -62,7 +61,7 @@ export default async function ContactPage() {
             />
           </div>
 
-          <div className="lg:col-span-7 lg:row-span-2">
+          <div id="contact-form" className="scroll-mt-24 lg:col-span-7 lg:row-span-2">
             <Suspense fallback={<Skeleton className="h-[540px] w-full" />}>
               <ContactForm services={serviceOptions} sourcePage="/contact" />
             </Suspense>

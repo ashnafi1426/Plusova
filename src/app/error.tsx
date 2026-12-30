@@ -17,7 +17,7 @@ export default function GlobalError({
     >
       <Image
         src="/brand/icon.svg"
-        alt="Key Digital Marketing"
+        alt="Plusova Media Solution"
         width={56}
         height={56}
         className="mb-6 h-14 w-14"

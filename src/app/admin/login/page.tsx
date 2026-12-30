@@ -1,24 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { loginSchema, type LoginInput } from "@/validation/auth";
-import { Suspense } from "react";
 
 function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") ?? "/admin";
   const [authError, setAuthError] = useState<string | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
 
   const {
     register,
@@ -28,6 +30,8 @@ function AdminLoginForm() {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+
+  const busy = isSubmitting || redirecting;
 
   const onSubmit = async (values: LoginInput) => {
     setAuthError(null);
@@ -48,25 +52,20 @@ function AdminLoginForm() {
       return;
     }
 
+    setRedirecting(true);
     router.push(callbackUrl.startsWith("/admin") ? callbackUrl : "/admin");
     router.refresh();
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md rounded-2xl border-ink-200/80 shadow-soft">
       <CardHeader className="text-center">
-        <div className="mx-auto mb-3">
-          <Image
-            src="/brand/logo.svg"
-            alt="Key Digital Marketing"
-            width={150}
-            height={50}
-            className="h-11 w-auto"
-          />
+        <div className="mx-auto mb-3 flex justify-center">
+          <BrandLogo variant="dark" />
         </div>
         <CardTitle>Admin Sign In</CardTitle>
         <CardDescription>
-          Sign in with your Key Digital Marketing team account.
+          Sign in with your Plusova Media Solution team account.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -77,7 +76,7 @@ function AdminLoginForm() {
               id="admin-email"
               type="email"
               autoComplete="email"
-              placeholder="owner@keydigital.et"
+              placeholder="owner@plusova.com"
               className="mt-1.5"
               {...register("email")}
             />
@@ -114,10 +113,17 @@ function AdminLoginForm() {
             type="submit"
             variant="primary"
             size="lg"
-            disabled={isSubmitting}
+            disabled={busy}
             className="w-full"
           >
-            {isSubmitting ? "Signing in..." : "Sign in"}
+            {busy ? (
+              <span className="inline-flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                {redirecting ? "Opening dashboard..." : "Signing in..."}
+              </span>
+            ) : (
+              "Sign in"
+            )}
           </Button>
         </form>
 
@@ -137,7 +143,16 @@ function AdminLoginForm() {
 export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-ink-50 px-4 py-12">
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          <div className="w-full max-w-md rounded-2xl border border-ink-200/70 bg-white p-6 shadow-xs space-y-4">
+            <Skeleton className="mx-auto h-11 w-40" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-12 w-full rounded-pill" />
+          </div>
+        }
+      >
         <AdminLoginForm />
       </Suspense>
     </main>

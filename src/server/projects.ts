@@ -1,4 +1,3 @@
-import { unstable_cache } from "next/cache";
 import type { Industry, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { deleteAsset } from "@/lib/cloudinary";
@@ -57,21 +56,7 @@ async function queryPublicProjects(options: ListPublicProjectsOptions = {}) {
 }
 
 export async function listPublicProjects(options: ListPublicProjectsOptions = {}) {
-  if (options.cursor) {
-    return queryPublicProjects(options);
-  }
-
-  const key = JSON.stringify({
-    industry: options.industry ?? null,
-    serviceSlug: options.serviceSlug ?? null,
-    featuredOnly: options.featuredOnly ?? false,
-    limit: options.limit ?? 12,
-  });
-
-  return unstable_cache(() => queryPublicProjects(options), ["public-projects", key], {
-    revalidate: 3600,
-    tags: ["projects"],
-  })();
+  return queryPublicProjects(options);
 }
 
 export async function getPublicProjectBySlug(slug: string) {

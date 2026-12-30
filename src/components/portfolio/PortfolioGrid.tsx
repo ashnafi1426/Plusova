@@ -156,9 +156,9 @@ export function PortfolioGrid({
       />
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <Skeleton key={idx} className="aspect-[4/5] w-full" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <Skeleton key={idx} className="aspect-[9/19] w-full rounded-[16px]" />
           ))}
         </div>
       ) : projects.length === 0 ? (
@@ -179,7 +179,7 @@ export function PortfolioGrid({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
+          <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-12">
             {projects.map((project) => (
               <VideoCard key={project.id} project={project} onPlay={(p) => setActiveVideo(toVideoPlayerItem(p))} />
             ))}

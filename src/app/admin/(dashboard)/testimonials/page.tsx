@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { CheckCircle2, FileEdit, MessageSquareQuote, Plus } from "lucide-react";
+import { CheckCircle2, FileEdit, MessageSquareQuote } from "lucide-react";
+import { AdminCreateModal } from "@/components/admin/AdminCreateModal";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminFilterToolbar, AdminRowActions, DataTable } from "@/components/admin/DataTable";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -91,15 +90,12 @@ export default async function AdminTestimonialsPage({
         initialFilter={statusFilter}
         initialSort={sort}
         action={
-          <Button asChild variant="primary" size="md" className="h-10 rounded-xl px-4">
-            <Link
-              href="/admin/testimonials/new"
-              className="inline-flex items-center gap-1.5"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add testimonial
-            </Link>
-          </Button>
+          <AdminCreateModal
+            kind="testimonial"
+            buttonLabel="Add testimonial"
+            title="Add Testimonial"
+            description="Add a client quote, business name, and optional photo or video testimonial."
+          />
         }
       />
 

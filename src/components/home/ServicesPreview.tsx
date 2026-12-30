@@ -22,7 +22,7 @@ export function ServicesPreview({ services }: { services: ServicePreviewData[] }
         title="Everything your brand needs on video"
         subtitle="Take one service, or hand us the whole job from first idea to final post."
       />
-      <ul className="mt-12 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-y-14">
+      <ul className="mt-8 grid grid-cols-1 gap-x-16 gap-y-7 sm:mt-12 sm:gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-y-14">
         {services.slice(0, 8).map((service) => {
           const Icon = getServiceIcon(service.slug, service.iconName);
           return (
@@ -30,10 +30,10 @@ export function ServicesPreview({ services }: { services: ServicePreviewData[] }
               <Reveal>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group flex gap-5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 sm:gap-6"
+                  className="group flex gap-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 sm:gap-6"
                 >
-                  <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-[16px] bg-gold-100 text-gold-800 transition-colors group-hover:bg-gold-500 group-hover:text-ink-900">
-                    <Icon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-gold-100 text-gold-800 transition-colors group-hover:bg-gold-500 group-hover:text-ink-900 sm:h-16 sm:w-16 sm:rounded-[16px]">
+                    <Icon className="h-6 w-6 sm:h-8 sm:w-8" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <span>
                     <h3 className="text-h3 text-ink-900 group-hover:text-gold-700">{service.name}</h3>

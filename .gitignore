@@ -39,9 +39,15 @@ yarn-error.log*
 # vercel
 .vercel
 
-# local uploaded media
+# local uploaded media (keep seeded Plusova assets)
 /public/uploads/*
 !/public/uploads/.gitkeep
+!/public/uploads/projects/
+/public/uploads/projects/*
+!/public/uploads/projects/yt-*.jpg
+!/public/uploads/site/
+/public/uploads/site/*
+!/public/uploads/site/default-og.jpg
 
 # typescript
 *.tsbuildinfo

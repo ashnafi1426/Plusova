@@ -50,7 +50,7 @@ function showActive(el: HTMLAnchorElement | null) {
   if (el && nav) nav.scrollLeft = el.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2;
 }
 
-export function AdminSidebar({ role, userName = "Key Digital" }: AdminSidebarProps) {
+export function AdminSidebar({ role, userName = "Plusova" }: AdminSidebarProps) {
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [collapsed, setCollapsed] = useState(false);
@@ -73,7 +73,7 @@ export function AdminSidebar({ role, userName = "Key Digital" }: AdminSidebarPro
     (item) => item.label.toLowerCase().includes(query.trim().toLowerCase())
   );
 
-  const initial = userName.trim().charAt(0).toUpperCase() || "K";
+  const initial = userName.trim().charAt(0).toUpperCase() || "P";
 
   return (
     <>

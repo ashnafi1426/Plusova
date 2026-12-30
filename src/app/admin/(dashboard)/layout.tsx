@@ -23,7 +23,7 @@ export default async function AdminDashboardLayout({
           {children}
         </main>
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-200/70 bg-white px-4 py-3 text-xs text-ink-500 sm:px-6">
-          <p>© {new Date().getFullYear()} Key Digital Marketing • All rights reserved</p>
+          <p>© {new Date().getFullYear()} Plusova Media Solution • All rights reserved</p>
           <p className="inline-flex items-center gap-2 font-medium text-ink-700">
             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             System Online

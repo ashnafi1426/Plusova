@@ -1,33 +1,34 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Shared design tokens for Key Digital Marketing.
- * Base gold (#D9A441) matches the brand key & crown logo.
+ * Shared design tokens for Plusova Media Solution.
+ * Deep teal (#0A5666), bright aqua-teal (#5CC6D6), and warm cream (#F6F2E9)
+ * match the official Plusova Media Solution logo.
  */
 export const designTokens = {
   colors: {
     gold: {
-      50: "#FDF9EE",
-      100: "#F9EFD4",
-      200: "#F2DDA8",
-      300: "#EAC673",
-      400: "#E1B24F",
-      500: "#D9A441",
-      600: "#B88428",
-      700: "#946520",
-      800: "#78511F",
-      900: "#63431E",
-      DEFAULT: "#D9A441",
+      50: "#F6F2E9",
+      100: "#E4F4F7",
+      200: "#BFE3EA",
+      300: "#8ED4E0",
+      400: "#72CEDC",
+      500: "#5CC6D6",
+      600: "#35A9BC",
+      700: "#0A5666",
+      800: "#084452",
+      900: "#052E38",
+      DEFAULT: "#5CC6D6",
     },
     ink: {
-      50: "#F8F8F8",
-      100: "#F0F0F0",
-      200: "#E5E5E5",
-      300: "#D4D4D4",
-      500: "#737373",
-      700: "#404040",
-      900: "#111111",
-      DEFAULT: "#111111",
+      50: "#F4F8F9",
+      100: "#E6EFF2",
+      200: "#D0E1E6",
+      300: "#A8C5CE",
+      500: "#4A6B75",
+      700: "#154856",
+      900: "#063B47",
+      DEFAULT: "#063B47",
     },
     success: {
       DEFAULT: "#15803D",
@@ -43,8 +44,8 @@ export const designTokens = {
     },
   },
   fontFamily: {
-    sans: ["var(--font-roboto)", "system-ui", "sans-serif"],
-    heading: ["var(--font-mulish)", "system-ui", "sans-serif"],
+    sans: ["var(--font-montserrat)", "system-ui", "sans-serif"],
+    heading: ["var(--font-montserrat)", "system-ui", "sans-serif"],
   },
   borderRadius: {
     card: "12px",

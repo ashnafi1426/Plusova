@@ -69,7 +69,7 @@ export default async function CaseStudyPage({
     image: project.posterUrl,
     creator: {
       "@type": "Organization",
-      name: "Key Digital Marketing",
+      name: "Plusova Media Solution",
     },
   };
 
@@ -97,13 +97,14 @@ export default async function CaseStudyPage({
         <p className="mt-3 max-w-3xl text-body text-ink-700">{project.summary}</p>
 
         {/* Video on left, story on right on desktop */}
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-card border border-ink-200 bg-ink-900 shadow-soft">
               {project.videoUrl ? (
                 <video
                   src={project.videoUrl}
                   poster={project.posterUrl}
+                  preload="metadata"
                   controls
                   playsInline
                   muted
@@ -171,7 +172,7 @@ export default async function CaseStudyPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button asChild variant="primary" size="lg">
+              <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
                 <Link
                   href={
                     primaryServiceSlug
@@ -189,7 +190,7 @@ export default async function CaseStudyPage({
 
         {/* Gallery */}
         {project.galleryUrls.length > 0 ? (
-          <div className="mt-16">
+          <div className="mt-12 lg:mt-16">
             <h2 className="text-h2 text-ink-900">Campaign visuals</h2>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.galleryUrls.map((url, idx) => (
@@ -212,14 +213,14 @@ export default async function CaseStudyPage({
 
         {/* Next project */}
         {nextProject ? (
-          <div className="mt-16 flex flex-col items-start justify-between gap-4 rounded-card border border-ink-200 bg-ink-50 p-6 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-card border border-ink-200 bg-ink-50 p-5 sm:flex-row sm:items-center sm:p-6 lg:mt-16">
             <div>
               <p className="text-small font-semibold text-ink-700">
                 Next project
               </p>
               <p className="mt-1 text-h3 text-ink-900">{nextProject.title}</p>
             </div>
-            <Button asChild variant="dark" size="md">
+            <Button asChild variant="dark" size="md" className="w-full sm:w-auto">
               <Link href={`/portfolio/${nextProject.slug}`}>
                 View case study
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

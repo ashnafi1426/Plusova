@@ -11,35 +11,63 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-/** Centred title over a tinted photo, with a breadcrumb line underneath. */
-export function PageHero({ title, subtitle, imageUrl = "/brand/hero-bg.jpg", imagePosition = "50% 30%", children }: PageHeroProps) {
+/** Dark hero with text on the left and a proportional uncropped photo frame on the right. */
+export function PageHero({
+  title,
+  subtitle,
+  imageUrl = "/uploads/site/about-studio.jpg",
+  imagePosition = "50% 25%",
+  children,
+}: PageHeroProps) {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#1b1a24] text-white">
-        {/* The photos are upright, so a soft copy fills the width and the sharp one stays near its real size. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <CloudinaryImage src={imageUrl} alt="" fill priority sizes="256px" className="hidden scale-125 object-cover blur-2xl md:block" />
-          <div className="absolute inset-y-0 right-0 w-full md:w-[46%] md:[mask-image:linear-gradient(to_right,transparent,black_30%,black_85%,transparent)]">
-            <CloudinaryImage
-              src={imageUrl}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 46vw"
-              className="object-cover"
-              style={{ objectPosition: imagePosition }}
-            />
+      <section className="relative isolate overflow-hidden bg-[#074452] pb-10 pt-5 text-white sm:pb-12 sm:pt-7 lg:pb-12 lg:pt-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 rounded-full border border-gold-500/15 bg-gold-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full border border-gold-500/15 bg-gold-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[8%] top-1/2 -z-10 h-96 w-96 -translate-y-1/2 rounded-full bg-gold-500/15 blur-[110px]"
+        />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-container grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+          {/* Left column: Title, Subtitle, CTA */}
+          <div className="text-center lg:col-span-7 lg:text-left">
+            <h1 className="text-balance font-heading text-[34px] font-black leading-tight text-white sm:text-[44px] lg:text-[54px]">
+              {title}
+            </h1>
+            {subtitle ? (
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg lg:mx-0">
+                {subtitle}
+              </p>
+            ) : null}
+            {children ? (
+              <div className="mt-7 flex justify-center lg:justify-start">{children}</div>
+            ) : null}
           </div>
-          <div className="absolute inset-0 bg-[#1b1a24]/75" />
-        </div>
-        <div className="mx-auto w-full max-w-[700px] px-4 py-16 text-center sm:px-6 lg:pb-[110px] lg:pt-[100px]">
-          <h1 className="text-balance font-heading text-[32px] font-black leading-10 text-white lg:text-[40px] lg:leading-[48px]">
-            {title}
-          </h1>
-          {subtitle ? <p className="mt-2 text-lg leading-7 text-white lg:text-[22px] lg:leading-8">{subtitle}</p> : null}
-          {children ? <div className="mt-7">{children}</div> : null}
+
+          {/* Right column: Proportional 2:3 frame with subtle gold border */}
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto aspect-[2/3] w-full max-w-[280px] overflow-hidden rounded-[20px] border border-gold-500/60 bg-ink-900 shadow-[0_20px_60px_rgba(227,169,60,0.16)] sm:max-w-[330px]">
+              <CloudinaryImage
+                src={imageUrl}
+                alt={title}
+                fill
+                loading="eager"
+                sizes="(max-width: 640px) 280px, 330px"
+                className="object-contain"
+                style={{ objectPosition: imagePosition }}
+              />
+            </div>
+          </div>
         </div>
       </section>
+
       <div className="bg-white">
         <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-container px-4 sm:px-6">
           <ol className="flex items-center gap-3 border-b border-ink-200 py-4 text-small font-bold">
@@ -51,8 +79,12 @@ export function PageHero({ title, subtitle, imageUrl = "/brand/hero-bg.jpg", ima
                 Home
               </Link>
             </li>
-            <li aria-hidden="true" className="text-ink-500">»</li>
-            <li aria-current="page" className="text-ink-500">{title}</li>
+            <li aria-hidden="true" className="text-ink-500">
+              »
+            </li>
+            <li aria-current="page" className="text-ink-500">
+              {title}
+            </li>
           </ol>
         </nav>
       </div>

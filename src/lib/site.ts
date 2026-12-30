@@ -4,10 +4,10 @@ import type { SiteSettings } from "@prisma/client";
 import type { OpeningHour, ProofStat } from "@/types";
 
 export const DEFAULT_PROOF_STATS: ProofStat[] = [
-  { label: "Brands Elevated", value: "50", suffix: "+" },
-  { label: "Videos Produced", value: "200", suffix: "+" },
-  { label: "Views Generated", value: "5", suffix: "M+" },
-  { label: "Years of Excellence", value: "3", suffix: "+" },
+  { label: "TikTok Followers", value: "37", suffix: "K+" },
+  { label: "TikTok Likes", value: "221", suffix: "K+" },
+  { label: "Telegram Subscribers", value: "1.2", suffix: "K+" },
+  { label: "YouTube Subscribers", value: "1", suffix: "K+" },
 ];
 
 export const DEFAULT_OPENING_HOURS: OpeningHour[] = [
@@ -17,24 +17,24 @@ export const DEFAULT_OPENING_HOURS: OpeningHour[] = [
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   id: "singleton",
-  companyName: "Key Digital Marketing",
-  tagline: "Give Ethiopian businesses world-class content and digital presence.",
+  companyName: "Plusova Media Solution",
+  tagline: "We grow your business with websites, branding and digital marketing.",
   aboutShort:
-    "KEY Digital Marketing was built with one vision: give Ethiopian businesses the same world-class content and digital presence that global brands enjoy.",
-  phonePrimary: "0939 052 226",
-  phoneSecondary: "0906 451 506",
-  email: "hello@keydigital.et",
-  whatsappNumber: "+251939052226",
-  telegramHandle: "@keydigitalmarking",
-  address: "Addis Ababa / Kombolcha, Ethiopia",
+    "Plusova Media Solution is a media company in Addis Ababa that helps Ethiopian businesses reach more customers by building their websites, crafting their brands, and growing their social media.",
+  phonePrimary: "0969 90 90 69",
+  phoneSecondary: "0969 90 90 70",
+  email: "plusovamedia@gmail.com",
+  whatsappNumber: "+251969909069",
+  telegramHandle: "@plusova",
+  address: "Addis Ababa, Ethiopia",
   mapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.556!2d38.789!3d8.997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwNTknNDkuMiJOIDM4wrA0NycyMC40IkU!5e0!3m2!1sen!2set!4v1700000000000",
   openingHours: DEFAULT_OPENING_HOURS as unknown as SiteSettings["openingHours"],
-  facebookUrl: "https://facebook.com/keydigitalmarking",
-  tiktokUrl: "https://www.tiktok.com/@keydigitalmarking",
-  instagramUrl: "https://instagram.com/keydigitalmarking",
+  facebookUrl: "https://www.youtube.com/c/plusovamediasolution",
+  tiktokUrl: "https://www.tiktok.com/@plusovamedia",
+  instagramUrl: "https://www.instagram.com/plusova_media/",
   defaultOgImageUrl: "/uploads/site/default-og.jpg",
-  aboutImageUrl: "/uploads/site/about-studio.jpg",
+  aboutImageUrl: "/brand/plusova-yt-banner.jpg",
   proofStats: DEFAULT_PROOF_STATS as unknown as SiteSettings["proofStats"],
   createdAt: new Date(),
   updatedAt: new Date(),

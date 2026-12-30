@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111111" />
-  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#D9A441" stroke-opacity="0.35" stroke-width="2" />
-  <!-- 3-point gold crown with curved base -->
+  <rect width="64" height="64" rx="14" fill="#0A5666" />
+  <!-- Stylized cream P mark matching official Plusova logo -->
   <path
-    d="M19 14L25 20L32 10L39 20L45 14L42 25C36 23.2 28 23.2 22 25L19 14Z"
-    fill="#D9A441"
+    d="M16 11H33C42.5 11 49 17.5 49 26.5C49 35.5 42.5 42 33 42H23V53L16 49.5V11Z"
+    fill="#F6F2E9"
   />
-  <!-- Thick gold key ring -->
-  <circle cx="32" cy="34" r="7.5" stroke="#D9A441" stroke-width="4.8" />
-  <!-- Key shaft and left-pointing teeth -->
-  <rect x="29.6" y="41" width="4.8" height="15.5" rx="1.2" fill="#D9A441" />
-  <rect x="24" y="47" width="6" height="3.2" rx="0.8" fill="#D9A441" />
-  <rect x="24" y="52.2" width="6" height="3.2" rx="0.8" fill="#D9A441" />
+  <!-- Hollow teal ring inside P bowl -->
+  <circle cx="33" cy="24.5" r="5" fill="#F6F2E9" stroke="#0A5666" stroke-width="3.4" />
+  <!-- Three vertical teal bars below the ring -->
+  <rect x="28.2" y="31.5" width="2.2" height="10.5" fill="#0A5666" />
+  <rect x="31.9" y="31.5" width="2.2" height="10.5" fill="#0A5666" />
+  <rect x="35.6" y="31.5" width="2.2" height="10.5" fill="#0A5666" />
 </svg>

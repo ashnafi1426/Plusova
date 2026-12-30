@@ -1,22 +1,21 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/section";
-import { PageHero } from "@/components/layout/PageHero";
 import { FinalCta } from "@/components/home/FinalCta";
+import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site";
 import { listPublicProjects } from "@/server/projects";
 import { listPublicServices } from "@/server/services";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Our Work & Clients",
   description:
-    "Real 9:16 vertical videos, content, and TikTok campaigns built for Ethiopian brands by Key Digital Marketing.",
+    "Websites, branding, and digital marketing campaigns built for Ethiopian businesses by Plusova Media Solution.",
   path: "/portfolio",
 });
 
@@ -42,30 +41,14 @@ export default async function PortfolioPage() {
 
   return (
     <>
-      <PageHero
-        title="Our work"
-        subtitle="Vertical videos and TikTok campaigns made for Ethiopian businesses. Tap a video to watch it in full."
-        imageUrl="/brand/page-portfolio.jpg"
-        imagePosition="50% 38%"
-      >
-        <Button
-          asChild
-          variant="primary"
-          size="lg"
-          className="w-full sm:w-auto"
-        >
-          <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer">
-            See more on TikTok
-          </a>
-        </Button>
-      </PageHero>
+      <PortfolioHero tiktokUrl={settings.tiktokUrl} />
 
-      <Section variant="white" className="py-10 lg:py-14">
+      <Section id="portfolio-grid" variant="white" className="py-10 lg:py-14">
         <Suspense
           fallback={
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 4 }).map((_, idx) => (
-                <Skeleton key={idx} className="aspect-[4/5] w-full" />
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, idx) => (
+                <Skeleton key={idx} className="aspect-[9/19] w-full rounded-[16px]" />
               ))}
             </div>
           }

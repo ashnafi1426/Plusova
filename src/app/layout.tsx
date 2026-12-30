@@ -1,21 +1,15 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import { ToastProvider } from "@/components/ui/toast";
+import { NavigationProgress } from "@/components/ui/navigation-progress";
 import { DEFAULT_SEO_KEYWORDS } from "@/lib/seo";
 import "./globals.css";
 
-// Stored in the project so builds never depend on reaching Google Fonts.
-const mulish = localFont({
-  src: "../fonts/mulish-latin.woff2",
-  weight: "400 900",
-  variable: "--font-mulish",
-  display: "swap",
-});
-
-const roboto = localFont({
-  src: "../fonts/roboto-latin.woff2",
-  weight: "300 700",
-  variable: "--font-roboto",
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -25,11 +19,11 @@ const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Key Digital Marketing | Digital Marketing Agency in Ethiopia",
-    template: "%s | Key Digital Marketing",
+    default: "Plusova Media Solution | Websites, Branding & Digital Marketing in Ethiopia",
+    template: "%s | Plusova Media Solution",
   },
   description:
-    "Key Digital Marketing helps brands in Ethiopia grow with high-converting vertical video, social media, and performance marketing.",
+    "Plusova Media Solution helps Ethiopian businesses grow with modern websites, branding, digital marketing, and business training.",
   keywords: DEFAULT_SEO_KEYWORDS,
   ...(gscVerification ? { verification: { google: gscVerification } } : {}),
   icons: {
@@ -40,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Key Digital Marketing",
+    siteName: "Plusova Media Solution",
     images: [{ url: "/brand/og-default.jpg", width: 1200, height: 630 }],
   },
 };
@@ -51,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${mulish.variable} ${roboto.variable}`}>
+    <html lang="en" className={montserrat.variable}>
       <body className="min-h-screen bg-white font-sans text-ink-900 antialiased">
         <a
           href="#main"
@@ -59,7 +53,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+          {children}
+        </ToastProvider>
       </body>
     </html>
   );

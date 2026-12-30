@@ -7,7 +7,7 @@ export const INDUSTRY_LABELS: Record<Industry, string> = {
   TRAVEL: "Travel & Tours",
   FOOD: "Food & Cafes",
   RETAIL: "Retail & Fashion",
-  OTHER: "Other Industries",
+  OTHER: "Business & Consulting",
 };
 
 export function formatIndustry(industry: Industry): string {
@@ -15,16 +15,16 @@ export function formatIndustry(industry: Industry): string {
 }
 
 export const DEFAULT_SEO_KEYWORDS: string[] = [
-  "keydigitalmarketting",
-  "keydigitalmarketing",
-  "Key Digital Marketing",
-  "digital marketing agency Ethiopia",
-  "social media marketing Ethiopia",
-  "9:16 vertical video production",
+  "Plusova",
+  "Plusova Media Solution",
+  "plusovamedia",
+  "website design Ethiopia",
+  "branding agency Addis Ababa",
+  "digital marketing Ethiopia",
   "TikTok marketing Ethiopia",
-  "Instagram Reels agency Ethiopia",
-  "Addis Ababa digital marketing",
-  "Kombolcha digital marketing",
+  "business training Ethiopia",
+  "Addis Ababa web development",
+  "Ethiopian business growth",
 ];
 
 export interface BuildMetadataOptions {
@@ -34,7 +34,7 @@ export interface BuildMetadataOptions {
   ogImage?: string;
   noIndex?: boolean;
   keywords?: string[];
-  /** The title already contains the brand name, so skip the "| Key Digital Marketing" suffix. */
+  /** The title already contains the brand name, so skip the "| Plusova Media Solution" suffix. */
   absoluteTitle?: boolean;
 }
 

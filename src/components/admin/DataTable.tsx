@@ -36,7 +36,7 @@ export function DataTable({ children }: DataTableProps) {
       </div>
       {children}
       <div className="flex items-center justify-between border-t border-ink-100 bg-ink-50/40 px-4 py-2.5 text-xs text-ink-500">
-        <span>Key Digital Marketing</span>
+        <span>Plusova Media Solution</span>
         <span>Admin Records</span>
       </div>
     </div>

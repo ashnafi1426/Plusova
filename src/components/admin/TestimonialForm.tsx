@@ -24,7 +24,13 @@ export interface TestimonialFormInitial {
   sortOrder: number;
 }
 
-export function TestimonialForm({ initial }: { initial?: TestimonialFormInitial }) {
+export function TestimonialForm({
+  initial,
+  onSuccess,
+}: {
+  initial?: TestimonialFormInitial;
+  onSuccess?: () => void;
+}) {
   const router = useRouter();
   const { toast } = useToast();
   const isEdit = Boolean(initial);
@@ -90,7 +96,11 @@ export function TestimonialForm({ initial }: { initial?: TestimonialFormInitial 
         title: isEdit ? "Testimonial updated" : "Testimonial created",
         variant: "success",
       });
-      router.push("/admin/testimonials");
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        router.push("/admin/testimonials");
+      }
       router.refresh();
     } catch {
       const msg = "Network error. Your changes are still here, please try again.";

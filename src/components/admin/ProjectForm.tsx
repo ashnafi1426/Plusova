@@ -45,9 +45,10 @@ export interface ProjectFormInitial {
 interface ProjectFormProps {
   initial?: ProjectFormInitial;
   services: Array<{ id: string; name: string }>;
+  onSuccess?: () => void;
 }
 
-export function ProjectForm({ initial, services }: ProjectFormProps) {
+export function ProjectForm({ initial, services, onSuccess }: ProjectFormProps) {
   const router = useRouter();
   const { toast } = useToast();
   const isEdit = Boolean(initial);
@@ -73,6 +74,7 @@ export function ProjectForm({ initial, services }: ProjectFormProps) {
     initial?.results ?? [{ label: "", value: "" }]
   );
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const toggleService = (id: string) => {
     setServiceIds((prev) =>
@@ -82,10 +84,13 @@ export function ProjectForm({ initial, services }: ProjectFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (isPublished && !clientPermission) {
+      const msg = "A project cannot be published without client permission.";
+      setFormError(msg);
       toast({
         title: "Client permission required",
-        description: "A project cannot be published without client permission.",
+        description: msg,
         variant: "danger",
       });
       return;
@@ -132,15 +137,21 @@ export function ProjectForm({ initial, services }: ProjectFormProps) {
       };
 
       if (!res.ok || !json.success) {
+        const described = describeApiError(json.error, "Failed to save project");
+        setFormError(described.description || described.title);
         toast({
-          ...describeApiError(json.error, "Failed to save project"),
+          ...described,
           variant: "danger",
         });
         return;
       }
 
       toast({ title: isEdit ? "Project updated" : "Project created", variant: "success" });
-      router.push("/admin/projects");
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        router.push("/admin/projects");
+      }
       router.refresh();
     } catch {
       toast({ title: "Network error. Your changes are still here, please try again.", variant: "danger" });
@@ -166,6 +177,15 @@ export function ProjectForm({ initial, services }: ProjectFormProps) {
       onSubmit={handleSubmit}
       className="max-w-3xl space-y-6 rounded-card border border-ink-200 bg-white p-6 shadow-soft"
     >
+      {formError ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-small font-medium text-danger"
+        >
+          {formError}
+        </div>
+      ) : null}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="proj-title">Title *</Label>

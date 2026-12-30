@@ -32,7 +32,13 @@ export interface ServiceFormInitial {
 
 const MAX_FAQ_ITEMS = 10;
 
-export function ServiceForm({ initial }: { initial?: ServiceFormInitial }) {
+export function ServiceForm({
+  initial,
+  onSuccess,
+}: {
+  initial?: ServiceFormInitial;
+  onSuccess?: () => void;
+}) {
   const router = useRouter();
   const { toast } = useToast();
   const isEdit = Boolean(initial);
@@ -100,7 +106,11 @@ export function ServiceForm({ initial }: { initial?: ServiceFormInitial }) {
       }
 
       toast({ title: isEdit ? "Service updated" : "Service created", variant: "success" });
-      router.push("/admin/services");
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        router.push("/admin/services");
+      }
       router.refresh();
     } catch {
       toast({ title: "Network error. Your changes are still here, please try again.", variant: "danger" });

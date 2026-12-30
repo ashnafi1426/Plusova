@@ -41,7 +41,7 @@ export function formatEnquiryTelegramText(params: {
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   return [
-    "<b>New Key Digital Enquiry</b>",
+    "<b>New Plusova Media Solution Enquiry</b>",
     `<b>Name:</b> ${escape(params.name)}`,
     `<b>Phone:</b> ${escape(params.phone)}`,
     `<b>Service:</b> ${escape(params.serviceName ?? "General")}`,

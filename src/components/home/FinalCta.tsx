@@ -23,7 +23,7 @@ export function FinalCta({
 }: FinalCtaProps) {
   const cleanWa = settings.whatsappNumber.replace(/[^\d]/g, "");
   const cleanTg = settings.telegramHandle.replace(/^@/, "");
-  const waText = encodeURIComponent("Hello Key Digital, I would like to ask about...");
+  const waText = encodeURIComponent("Hello Plusova, I would like to ask about...");
 
   const channels = [
     ...[settings.phonePrimary, settings.phoneSecondary].filter(Boolean).map((phone) => ({
@@ -58,7 +58,7 @@ export function FinalCta({
         <Button asChild variant="dark" size="lg" className="mt-7 w-full sm:w-auto">
           <Link href="/contact">{buttonLabel}</Link>
         </Button>
-        <ul className="mt-7 grid grid-cols-1 justify-center gap-x-8 sm:flex sm:flex-wrap">
+        <ul className="mt-7 grid grid-cols-1 justify-items-center gap-y-1 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-8">
           {channels.map(({ href, label, Icon, external }) => (
             <li key={href}>
               <a

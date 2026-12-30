@@ -21,9 +21,9 @@ import type { FaqItem, ProofStat } from "@/types";
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Key Digital Marketing | Social media and video marketing in Kombolcha",
+  title: "Plusova Media Solution | Websites, Branding & Digital Marketing in Ethiopia",
   description:
-    "Key Digital Marketing helps businesses in Kombolcha, Ethiopia grow with 9:16 vertical videos, social media, paid ads, and fast websites.",
+    "Plusova Media Solution helps Ethiopian businesses grow with modern websites, branding, digital marketing, and business training in Addis Ababa.",
   path: "/",
   absoluteTitle: true,
 });
@@ -80,8 +80,8 @@ export default async function HomePage() {
       <Hero services={services} videoUrl={homeProjects.find((p) => p.videoUrl)?.videoUrl} />
       <ServicesPreview services={services} />
       <AboutPreview
-        imageUrl={settings.defaultOgImageUrl}
-        title="A video team built for Ethiopian growth"
+        imageUrl={settings.aboutImageUrl ?? "/brand/plusova-yt-banner.jpg"}
+        title="A media & web team built for Ethiopian growth"
         text={settings.aboutShort}
         founder={team[0]}
       />

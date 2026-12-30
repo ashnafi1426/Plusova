@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { MessageCircle, Send } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -13,7 +12,7 @@ interface FloatingContactButtonsProps {
 }
 
 const WHATSAPP_PREFILL = encodeURIComponent(
-  "Hello Key Digital, I would like to ask about..."
+  "Hello Plusova, I would like to ask about..."
 );
 
 export function FloatingContactButtons({
@@ -21,7 +20,6 @@ export function FloatingContactButtons({
   telegramHandle,
   hidden = false,
 }: FloatingContactButtonsProps) {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   // Stay out of the way of the opening call-to-action on small screens.
@@ -32,8 +30,8 @@ export function FloatingContactButtons({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // The contact page already lists both channels, and the buttons would cover its form.
-  if (hidden || pathname === "/contact") return null;
+  // Keep floating buttons visible across all public pages, only hiding when mobile menu is open.
+  if (hidden) return null;
 
   const cleanWhatsapp = whatsappNumber.replace(/[^\d]/g, "");
   const cleanTelegram = telegramHandle.replace(/^@/, "");
@@ -43,7 +41,7 @@ export function FloatingContactButtons({
       role="group"
       aria-label="Quick contact channels"
       className={cn(
-        "fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex-col gap-3 lg:flex",
+        "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-5 sm:right-5 z-40 flex-col gap-3 lg:flex",
         scrolled ? "flex" : "hidden"
       )}
     >

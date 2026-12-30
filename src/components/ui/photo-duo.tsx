@@ -5,8 +5,32 @@ interface Photo {
   alt: string;
 }
 
-/** Two overlapping photos on a dotted backdrop, used beside introductory copy. */
-export function PhotoDuo({ back, front }: { back: Photo; front: Photo }) {
+/** Single or overlapping photo frame on a dotted backdrop, used beside introductory copy. */
+export function PhotoDuo({ back, front }: { back: Photo; front?: Photo }) {
+  if (!front) {
+    return (
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px]">
+        <div
+          aria-hidden="true"
+          className="absolute -right-2 -top-2 h-[42%] w-[42%] rounded-full bg-gold-100 sm:-right-3 sm:-top-3"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-2 -left-2 h-[40%] w-[40%] bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] [background-size:16px_16px] sm:-bottom-3 sm:-left-3"
+        />
+        <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-ink-900 shadow-soft">
+          <CloudinaryImage
+            src={back.src}
+            alt={back.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, 440px"
+            className="object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[520px]">
       <div

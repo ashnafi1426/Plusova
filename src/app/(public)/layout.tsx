@@ -4,18 +4,18 @@ import { listPublicServices } from "@/server/services";
 import { PublicShell, type PublicShellSettings } from "@/components/layout/PublicShell";
 
 const FALLBACK_SETTINGS: PublicShellSettings = {
-  companyName: "Key Digital Marketing",
+  companyName: "Plusova Media Solution",
   aboutShort:
-    "We help ambitious businesses in Ethiopia turn attention into bookings, foot traffic, and measurable sales.",
-  phonePrimary: "0939 05 22 26",
-  phoneSecondary: "0906 45 15 06",
-  email: "hello@keydigital.et",
-  whatsappNumber: "+251939052226",
-  telegramHandle: "@keydigitalet",
-  address: "Bole, Addis Ababa, Ethiopia",
-  facebookUrl: "https://facebook.com/keydigitalet",
-  tiktokUrl: "https://tiktok.com/@keydigitalet",
-  instagramUrl: "https://instagram.com/keydigitalet",
+    "Plusova Media Solution is a media company in Addis Ababa that helps Ethiopian businesses reach more customers by building their websites and marketing their brands.",
+  phonePrimary: "0969 90 90 69",
+  phoneSecondary: "0969 90 90 70",
+  email: "plusovamedia@gmail.com",
+  whatsappNumber: "+251969909069",
+  telegramHandle: "@plusova",
+  address: "Addis Ababa, Ethiopia",
+  facebookUrl: "https://www.youtube.com/c/plusovamediasolution",
+  tiktokUrl: "https://www.tiktok.com/@plusovamedia",
+  instagramUrl: "https://www.instagram.com/plusova_media/",
 };
 
 export default async function PublicLayout({

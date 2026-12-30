@@ -26,10 +26,10 @@ export function ContactDetails({
   tiktokUrl,
 }: ContactDetailsProps) {
   const cleanWa = whatsappNumber.replace(/[^\d]/g, "");
-  const waText = encodeURIComponent("Hello Key Digital, I would like to ask about...");
+  const waText = encodeURIComponent("Hello Plusova, I would like to ask about...");
 
   return (
-    <div className="space-y-6 rounded-card border border-ink-200 bg-gold-50/70 p-6 sm:p-8">
+    <div className="min-w-0 space-y-6 rounded-card border border-ink-200 bg-gold-50/70 p-4 sm:p-8">
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-gold-700">
           Let&apos;s Talk
@@ -125,8 +125,8 @@ export function ContactDetails({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 pt-2">
-        <Button asChild variant="secondary" size="md">
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+        <Button asChild variant="secondary" size="md" className="w-full sm:w-auto">
           <a
             href={`https://wa.me/${cleanWa}?text=${waText}`}
             target="_blank"
@@ -136,7 +136,7 @@ export function ContactDetails({
             Chat on WhatsApp
           </a>
         </Button>
-        <Button asChild variant="secondary" size="md">
+        <Button asChild variant="secondary" size="md" className="w-full sm:w-auto">
           <a
             href={`https://t.me/+${cleanWa}`}
             target="_blank"

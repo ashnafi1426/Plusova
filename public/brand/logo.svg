@@ -1,32 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 88" fill="none">
-  <!-- 3-point gold crown with curved base -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 54" fill="none">
+  <!-- Teal P mark -->
   <path
-    d="M12 14L20 22L28 8L36 22L44 14L40 28C32.5 25.5 23.5 25.5 16 28L12 14Z"
-    fill="#D9A441"
+    d="M8 6H25C33.5 6 39.5 11.8 39.5 20C39.5 28.2 33.5 34 25 34H15V45L8 41.5V6Z"
+    fill="#0A5666"
   />
-  <!-- Thick gold key ring -->
-  <circle cx="28" cy="41" r="10.5" stroke="#D9A441" stroke-width="6.5" />
-  <!-- Key shaft and two left-pointing teeth -->
-  <rect x="24.8" y="51" width="6.4" height="29" rx="1.5" fill="#D9A441" />
-  <rect x="17" y="61" width="8.5" height="4.5" rx="1" fill="#D9A441" />
-  <rect x="17" y="70.5" width="8.5" height="4.5" rx="1" fill="#D9A441" />
-  <!-- Wordmark -->
+  <circle cx="25" cy="18.5" r="4.4" fill="#0A5666" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="20.6" y="24.8" width="2" height="9.2" fill="#FFFFFF" />
+  <rect x="24" y="24.8" width="2" height="9.2" fill="#FFFFFF" />
+  <rect x="27.4" y="24.8" width="2" height="9.2" fill="#FFFFFF" />
+  <!-- Plusova wordmark + underline pill + Media Solution -->
+  <text
+    x="48"
+    y="28"
+    fill="#0A5666"
+    font-family="Montserrat, system-ui, sans-serif"
+    font-size="25"
+    font-weight="600"
+    letter-spacing="0.4"
+  >Plusova</text>
+  <rect x="46" y="33" width="114" height="3.2" rx="1.6" fill="#0A5666" />
   <text
     x="50"
-    y="59"
-    font-family="Montserrat, Inter, Arial, sans-serif"
-    font-size="29"
-    font-weight="800"
-    letter-spacing="0.5"
-    fill="#111111"
-  >KEY</text>
-  <text
-    x="50"
-    y="77"
-    font-family="Montserrat, Inter, Arial, sans-serif"
-    font-size="16"
-    font-weight="400"
-    letter-spacing="0.2"
-    fill="#111111"
-  >Digital Marketing</text>
+    y="47"
+    fill="#1D5F6E"
+    font-family="Montserrat, system-ui, sans-serif"
+    font-size="11"
+    font-weight="500"
+    letter-spacing="0.6"
+  >Media Solution</text>
 </svg>

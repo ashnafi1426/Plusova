@@ -36,18 +36,18 @@ export async function sendEnquiryNotification(enquiry: EnquiryEmailPayload): Pro
   }
 
   const html = `
-    <div style="font-family: Montserrat, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111111;">
-      <div style="background: #111111; padding: 20px 24px; border-bottom: 4px solid #D9A441;">
-        <h1 style="margin: 0; color: #D9A441; font-size: 20px;">New Website Enquiry</h1>
+    <div style="font-family: Montserrat, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #063B47;">
+      <div style="background: #0A5666; padding: 20px 24px; border-bottom: 4px solid #5CC6D6;">
+        <h1 style="margin: 0; color: #F6F2E9; font-size: 20px;">New Website Enquiry</h1>
       </div>
-      <div style="padding: 24px; background: #FFFFFF; border: 1px solid #E5E5E5;">
+      <div style="padding: 24px; background: #FFFFFF; border: 1px solid #D0E1E6;">
         <p style="margin: 0 0 12px;"><strong>Name:</strong> ${escapeHtml(enquiry.name)}</p>
         <p style="margin: 0 0 12px;"><strong>Phone:</strong> ${escapeHtml(enquiry.phone)}</p>
         <p style="margin: 0 0 12px;"><strong>Email:</strong> ${escapeHtml(enquiry.email ?? "Not provided")}</p>
         <p style="margin: 0 0 12px;"><strong>Service:</strong> ${escapeHtml(enquiry.serviceName ?? "General")}</p>
         <p style="margin: 0 0 12px;"><strong>Budget:</strong> ${escapeHtml(enquiry.budgetRange ?? "Not specified")}</p>
         <p style="margin: 0 0 12px;"><strong>Source page:</strong> ${escapeHtml(enquiry.sourcePage)}</p>
-        <div style="margin-top: 16px; padding: 14px; background: #F8F8F8; border-left: 3px solid #D9A441;">
+        <div style="margin-top: 16px; padding: 14px; background: #F6F2E9; border-left: 3px solid #0A5666;">
           <strong>Message:</strong><br/>
           <p style="margin: 8px 0 0; white-space: pre-wrap;">${escapeHtml(enquiry.message)}</p>
         </div>
@@ -83,14 +83,14 @@ export async function sendEnquiryConfirmation(enquiry: EnquiryEmailPayload): Pro
   }
 
   const html = `
-    <div style="font-family: Montserrat, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111111;">
-      <div style="background: #111111; padding: 20px 24px; border-bottom: 4px solid #D9A441;">
-        <h1 style="margin: 0; color: #FFFFFF; font-size: 20px;">KEY <span style="color: #D9A441;">Digital Marketing</span></h1>
+    <div style="font-family: Montserrat, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #063B47;">
+      <div style="background: #0A5666; padding: 20px 24px; border-bottom: 4px solid #5CC6D6;">
+        <h1 style="margin: 0; color: #F6F2E9; font-size: 20px;">Plusova <span style="color: #BFE3EA;">Media Solution</span></h1>
       </div>
-      <div style="padding: 24px; background: #FFFFFF; border: 1px solid #E5E5E5;">
+      <div style="padding: 24px; background: #FFFFFF; border: 1px solid #D0E1E6;">
         <p style="margin: 0 0 12px;">Hi ${escapeHtml(enquiry.name)},</p>
-        <p style="margin: 0 0 12px;">Thank you for contacting Key Digital Marketing. We received your message and our team will call or message you back shortly.</p>
-        <p style="margin: 16px 0 0; color: #4A4A4A; font-size: 13px;">If your request is urgent, call us directly on 0939 05 22 26 or 0906 45 15 06.</p>
+        <p style="margin: 0 0 12px;">Thank you for contacting Plusova Media Solution. We received your message and our team will call or message you back shortly.</p>
+        <p style="margin: 16px 0 0; color: #4A4A4A; font-size: 13px;">If your request is urgent, call us directly on 0969 90 90 69 or 0969 90 90 70.</p>
       </div>
     </div>
   `;
@@ -99,7 +99,7 @@ export async function sendEnquiryConfirmation(enquiry: EnquiryEmailPayload): Pro
     const { error } = await resend.emails.send({
       from: env.MAIL_FROM,
       to: enquiry.email,
-      subject: "We received your enquiry | Key Digital Marketing",
+      subject: "We received your enquiry | Plusova Media Solution",
       html,
     });
     if (error) throw new Error(error.message);

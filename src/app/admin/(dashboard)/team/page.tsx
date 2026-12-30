@@ -1,10 +1,9 @@
-import Link from "next/link";
-import { CheckCircle2, EyeOff, Plus, UserCheck } from "lucide-react";
+import { CheckCircle2, EyeOff, UserCheck } from "lucide-react";
+import { AdminCreateModal } from "@/components/admin/AdminCreateModal";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminFilterToolbar, AdminRowActions, DataTable } from "@/components/admin/DataTable";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -90,12 +89,12 @@ export default async function AdminTeamPage({
         initialFilter={statusFilter}
         initialSort={sort}
         action={
-          <Button asChild variant="primary" size="md" className="h-10 rounded-xl px-4">
-            <Link href="/admin/team/new" className="inline-flex items-center gap-1.5">
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              Add member
-            </Link>
-          </Button>
+          <AdminCreateModal
+            kind="team"
+            buttonLabel="Add member"
+            title="Add Team Member"
+            description="Add a team member profile with contact details, TikTok, portfolio/website, and social links."
+          />
         }
       />
 
@@ -105,6 +104,8 @@ export default async function AdminTeamPage({
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Role</TableHead>
+              <TableHead>Phone</TableHead>
+              <TableHead>Email</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Action</TableHead>
             </TableRow>
@@ -112,7 +113,7 @@ export default async function AdminTeamPage({
           <TableBody>
             {filtered.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="text-center text-ink-500">
+                <TableCell colSpan={6} className="text-center text-ink-500">
                   No team members match your filter.
                 </TableCell>
               </TableRow>
@@ -123,6 +124,8 @@ export default async function AdminTeamPage({
                     {m.name}
                   </TableCell>
                   <TableCell data-label="Role">{m.role}</TableCell>
+                  <TableCell data-label="Phone">{m.phone ?? "—"}</TableCell>
+                  <TableCell data-label="Email">{m.email ?? "—"}</TableCell>
                   <TableCell data-label="Status">
                     <Badge variant={m.isPublished ? "success" : "outline"}>
                       {m.isPublished ? "• Published" : "• Hidden"}

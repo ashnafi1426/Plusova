@@ -44,16 +44,21 @@ export function TestimonialsGrid({ testimonials }: TestimonialsGridProps) {
   return (
     <Section variant="white">
       <h2 className="sr-only">What our clients say</h2>
-      <div className="space-y-14 lg:space-y-20">
+      <div className="space-y-8 sm:space-y-12 lg:space-y-20">
         {testimonials.map((t, idx) => {
           const hasMedia = Boolean(t.videoUrl || t.photoUrl);
           return (
             <figure
               key={t.id}
-              className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-12"
+              className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-ink-200/80 bg-ink-50/40 p-4 sm:p-6 md:grid-cols-12 md:gap-12 md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
               {hasMedia ? (
-                <div className={cn("w-full max-w-[320px] md:col-span-4", idx % 2 === 1 && "md:order-2 md:col-start-9 md:ml-auto")}>
+                <div
+                  className={cn(
+                    "mx-auto w-full max-w-[280px] sm:max-w-[320px] md:col-span-4 md:mx-0",
+                    idx % 2 === 1 && "md:order-2 md:col-start-9 md:ml-auto"
+                  )}
+                >
                   {t.videoUrl ? (
                     <button
                       type="button"
@@ -66,6 +71,7 @@ export function TestimonialsGrid({ testimonials }: TestimonialsGridProps) {
                     >
                       <LazyVideo
                         src={t.videoUrl}
+                        poster={t.photoUrl ?? undefined}
                         muted
                         aria-hidden="true"
                         tabIndex={-1}
@@ -85,7 +91,7 @@ export function TestimonialsGrid({ testimonials }: TestimonialsGridProps) {
                         src={t.photoUrl}
                         alt={t.personName}
                         fill
-                        sizes="320px"
+                        sizes="(max-width: 768px) 280px, 320px"
                         className="object-cover"
                       />
                     </div>
@@ -93,11 +99,16 @@ export function TestimonialsGrid({ testimonials }: TestimonialsGridProps) {
                 </div>
               ) : null}
 
-              <div className={hasMedia ? "md:col-span-8" : "md:col-span-12"}>
-                <blockquote className="font-heading text-2xl font-semibold leading-snug tracking-tight text-ink-900 lg:text-[30px]">
+              <div
+                className={cn(
+                  "text-center md:text-left",
+                  hasMedia ? "md:col-span-8" : "md:col-span-12"
+                )}
+              >
+                <blockquote className="font-heading text-lg font-semibold leading-relaxed tracking-tight text-ink-900 sm:text-2xl sm:leading-snug lg:text-[30px]">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-5 text-body text-ink-700">
+                <figcaption className="mt-4 text-small text-ink-700 sm:mt-5 sm:text-body">
                   <span className="block font-bold text-ink-900">{t.personName}</span>
                   {t.role}, {t.businessName}
                 </figcaption>
