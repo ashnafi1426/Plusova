@@ -51,6 +51,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -59,6 +60,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 26px;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 

@@ -22,7 +22,7 @@ export function ServicesPreview({ services }: { services: ServicePreviewData[] }
         title="Services built to grow your business"
         subtitle="Pick one service or combine several, to fit what your business needs."
       />
-      <ul className="mt-8 grid grid-cols-1 gap-x-16 gap-y-7 sm:mt-12 sm:gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-y-14">
+      <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-7 sm:mt-12 sm:gap-y-10 md:grid-cols-2 md:gap-x-10 lg:mt-16 lg:gap-x-16 lg:gap-y-14">
         {services.slice(0, 8).map((service) => {
           const Icon = getServiceIcon(service.slug, service.iconName);
           return (

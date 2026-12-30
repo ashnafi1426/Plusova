@@ -62,13 +62,13 @@ export function Header({ phonePrimary, onMobileMenuChange }: HeaderProps) {
           scrolled && "shadow-soft"
         )}
       >
-        <div className="mx-auto flex h-20 w-full max-w-container items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between px-4 sm:h-20 sm:px-6">
           <Link
             href="/"
             aria-label="Plusova Media Solution Home"
             className="inline-flex min-h-[44px] items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
           >
-            <BrandLogo variant="dark" />
+            <BrandLogo variant="dark" className="h-9 sm:h-12" />
           </Link>
 
           <nav aria-label="Main navigation" className="ml-auto mr-6 hidden items-center gap-1 lg:flex">

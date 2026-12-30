@@ -34,7 +34,7 @@ export function FeaturedWork({ projects }: { projects: PublicProjectCardData[] }
         {/* Swipeable on phones, three across from tablet up */}
         <Reveal className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:gap-8">
           {shown.map((project) => (
-            <div key={project.id} className="w-[68%] max-w-[260px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+            <div key={project.id} className="w-[82%] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none">
               <VideoCard project={project} onPlay={(p) => setActiveVideo(toVideoPlayerItem(p))} />
             </div>
           ))}

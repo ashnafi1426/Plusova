@@ -73,7 +73,7 @@ export function TestimonialsHero({
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-[440px]">
               {/* Left floating badge: +120% reach */}
-              <div className="absolute -left-4 top-[18%] z-20 flex items-center gap-2.5 rounded-[12px] border border-gold-500/45 bg-[#053540]/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:-left-16 sm:px-4 sm:py-2.5">
+              <div className="absolute left-2 top-3 z-20 flex items-center gap-2 rounded-[12px] border border-gold-500/45 bg-[#053540]/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:-left-8 sm:top-[18%] sm:gap-2.5 sm:px-4 sm:py-2.5">
                 <BarChart3 className="h-5 w-5 shrink-0 text-gold-500 sm:h-6 sm:w-6" aria-hidden="true" />
                 <div>
                   <p className="font-heading text-sm font-extrabold leading-none text-white sm:text-lg">
@@ -84,7 +84,7 @@ export function TestimonialsHero({
               </div>
 
               {/* Right floating badge: 1.2M views */}
-              <div className="absolute -right-4 top-[42%] z-20 flex items-center gap-2.5 rounded-[12px] border border-gold-500/45 bg-[#053540]/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:-right-16 sm:px-4 sm:py-2.5">
+              <div className="absolute bottom-3 right-2 z-20 flex items-center gap-2 rounded-[12px] border border-gold-500/45 bg-[#053540]/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:-right-8 sm:bottom-auto sm:top-[42%] sm:gap-2.5 sm:px-4 sm:py-2.5">
                 <Eye className="h-5 w-5 shrink-0 text-gold-500 sm:h-6 sm:w-6" aria-hidden="true" />
                 <div>
                   <p className="font-heading text-sm font-extrabold leading-none text-white sm:text-lg">

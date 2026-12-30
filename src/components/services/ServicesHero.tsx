@@ -86,11 +86,11 @@ export function ServicesHero({
               {/* Gold dot accents */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-5 top-3 h-24 w-16 bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] opacity-60 [background-size:12px_12px]"
+                className="pointer-events-none absolute -right-5 top-3 hidden h-24 w-16 bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] opacity-60 [background-size:12px_12px] sm:block"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-6 bottom-20 h-24 w-16 bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] opacity-60 [background-size:12px_12px]"
+                className="pointer-events-none absolute -left-6 bottom-20 hidden h-24 w-16 bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] opacity-60 [background-size:12px_12px] sm:block"
               />
 
               <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border-2 border-gold-500/75 bg-ink-900 shadow-[0_24px_60px_rgba(92,198,214,0.18)]">
