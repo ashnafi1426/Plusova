@@ -9,7 +9,7 @@ interface Photo {
 export function PhotoDuo({ back, front }: { back: Photo; front?: Photo }) {
   if (!front) {
     return (
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px]">
+      <div className="relative mx-auto aspect-[16/10] w-full max-w-[520px]">
         <div
           aria-hidden="true"
           className="absolute -right-2 -top-2 h-[42%] w-[42%] rounded-full bg-gold-100 sm:-right-3 sm:-top-3"
@@ -23,8 +23,8 @@ export function PhotoDuo({ back, front }: { back: Photo; front?: Photo }) {
             src={back.src}
             alt={back.alt}
             fill
-            sizes="(max-width: 640px) 100vw, 440px"
-            className="object-contain"
+            sizes="(max-width: 640px) 100vw, 520px"
+            className="object-cover object-center"
           />
         </div>
       </div>

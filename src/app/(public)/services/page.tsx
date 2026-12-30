@@ -77,7 +77,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <ServicesHero imageUrl="/uploads/projects/yt-3lJndplF3p0.jpg" />
+      <ServicesHero imageUrl="/brand/service-website.svg" />
 
       {/* Alternating Service Rows */}
       <Section variant="white" >
@@ -110,13 +110,13 @@ export default async function ServicesPage() {
                       />
                     </div>
                   ) : service.imageUrl ? (
-                    <div className="relative mx-auto aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-[20px] border border-ink-200 bg-ink-50 shadow-soft sm:aspect-[2/3] sm:max-w-[360px]">
+                    <div className="relative mx-auto aspect-[3/2] w-full max-w-[520px] overflow-hidden rounded-[20px] border border-ink-200 bg-ink-50 shadow-soft">
                       <CloudinaryImage
                         src={service.imageUrl}
                         alt={service.name}
                         fill
-                        sizes="(max-width: 640px) 300px, 360px"
-                        className="object-contain"
+                        sizes="(max-width: 768px) 100vw, 520px"
+                        className="object-cover object-center"
                       />
                     </div>
                   ) : (

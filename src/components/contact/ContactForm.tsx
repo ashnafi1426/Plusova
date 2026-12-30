@@ -67,8 +67,11 @@ export function ContactForm({
   const turnstileRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
 
+  const rawSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
   const siteKey =
-    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "1x00000000000000000000AA";
+    rawSiteKey && !rawSiteKey.startsWith("http")
+      ? rawSiteKey
+      : "1x00000000000000000000AA";
 
   const {
     register,
@@ -99,18 +102,22 @@ export function ContactForm({
 
   const renderTurnstile = () => {
     if (!turnstileRef.current || !window.turnstile || widgetIdRef.current) return;
-    widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-      sitekey: siteKey,
-      callback: (token) => {
-        setValue("turnstileToken", token, { shouldValidate: true });
-      },
-      "expired-callback": () => {
-        setValue("turnstileToken", "", { shouldValidate: true });
-      },
-      "error-callback": () => {
-        setValue("turnstileToken", "", { shouldValidate: true });
-      },
-    });
+    try {
+      widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: siteKey,
+        callback: (token) => {
+          setValue("turnstileToken", token, { shouldValidate: true });
+        },
+        "expired-callback": () => {
+          setValue("turnstileToken", "", { shouldValidate: true });
+        },
+        "error-callback": () => {
+          setValue("turnstileToken", "", { shouldValidate: true });
+        },
+      });
+    } catch {
+      // Prevent invalid or misconfigured Turnstile keys from crashing the contact page.
+    }
   };
 
   useEffect(() => {

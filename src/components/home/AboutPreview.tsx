@@ -18,7 +18,8 @@ export function AboutPreview({ title, text, founder, variant = "muted", children
       <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
         <Reveal>
           <PhotoDuo
-            back={{ src: "/brand/plusova-yt-banner.jpg", alt: "Plusova Media Solution business growth banner" }}
+            back={{ src: "/brand/plusova-yt-avatar.jpg", alt: "Plusova Media Solution logo" }}
+            front={{ src: "/uploads/projects/yt-3lJndplF3p0.jpg", alt: "Plusova Media Solution business growth presentation" }}
           />
         </Reveal>
         <Reveal>

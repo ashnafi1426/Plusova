@@ -8,7 +8,7 @@ interface TestimonialsHeroProps {
 }
 
 export function TestimonialsHero({
-  imageUrl = "/brand/plusova-yt-banner.jpg",
+  imageUrl = "/uploads/projects/yt-0-vwsvUpjbA.jpg",
 }: TestimonialsHeroProps) {
   return (
     <>
@@ -69,9 +69,9 @@ export function TestimonialsHero({
             </div>
           </div>
 
-          {/* Right column: Real client phone mockup + floating metric badges */}
+          {/* Right column: Showcase frame + floating metric badges */}
           <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-[260px] sm:max-w-[290px]">
+            <div className="relative mx-auto max-w-[440px]">
               {/* Left floating badge: +120% reach */}
               <div className="absolute -left-4 top-[18%] z-20 flex items-center gap-2.5 rounded-[12px] border border-gold-500/45 bg-[#053540]/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:-left-16 sm:px-4 sm:py-2.5">
                 <BarChart3 className="h-5 w-5 shrink-0 text-gold-500 sm:h-6 sm:w-6" aria-hidden="true" />
@@ -94,15 +94,15 @@ export function TestimonialsHero({
                 </div>
               </div>
 
-              {/* Phone shell */}
-              <div className="relative aspect-[9/18] w-full overflow-hidden rounded-[32px] border-[6px] border-[#222226] bg-white shadow-[0_24px_70px_rgba(227,169,60,0.22)] ring-1 ring-gold-500/40">
+              {/* Showcase card */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border-2 border-gold-500/60 bg-ink-900 shadow-[0_24px_70px_rgba(92,198,214,0.22)]">
                 <CloudinaryImage
                   src={imageUrl}
-                  alt="4U Cosmetics TikTok client growth screenshot"
+                  alt="Plusova Media Solution client growth showcase"
                   fill
                   loading="eager"
-                  sizes="(max-width: 640px) 260px, 290px"
-                  className="object-contain object-top"
+                  sizes="(max-width: 640px) 100vw, 440px"
+                  className="object-cover object-center"
                 />
               </div>
             </div>

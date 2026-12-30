@@ -14,7 +14,7 @@ const METRICS = [
 ] as const;
 
 export function ServicesHero({
-  imageUrl = "/uploads/projects/yt-3lJndplF3p0.jpg",
+  imageUrl = "/brand/service-website.svg",
 }: ServicesHeroProps) {
   return (
     <>
@@ -77,7 +77,7 @@ export function ServicesHero({
 
           {/* Right column: Gold-framed real photo + floating frosted badge */}
           <div className="relative lg:col-span-6">
-            <div className="relative mx-auto max-w-[330px] sm:max-w-[380px]">
+            <div className="relative mx-auto max-w-[440px]">
               {/* Subtle circular gold ring */}
               <div
                 aria-hidden="true"
@@ -93,14 +93,14 @@ export function ServicesHero({
                 className="pointer-events-none absolute -left-6 bottom-20 h-24 w-16 bg-[radial-gradient(#5CC6D6_1.5px,transparent_1.5px)] opacity-60 [background-size:12px_12px]"
               />
 
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] border-2 border-gold-500/75 bg-ink-900 shadow-[0_24px_60px_rgba(227,169,60,0.18)]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border-2 border-gold-500/75 bg-ink-900 shadow-[0_24px_60px_rgba(92,198,214,0.18)]">
                 <CloudinaryImage
                   src={imageUrl}
                   alt="Plusova Media Solution creative studio"
                   fill
                   loading="eager"
-                  sizes="(max-width: 640px) 330px, 380px"
-                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 100vw, 440px"
+                  className="object-cover object-center"
                 />
               </div>
 

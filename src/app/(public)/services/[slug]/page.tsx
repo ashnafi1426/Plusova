@@ -120,13 +120,13 @@ export default async function ServiceDetailPage({
             </div>
           ) : service.imageUrl ? (
             <div className="lg:col-span-6">
-              <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-ink-50">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border border-ink-200 bg-ink-50 shadow-soft">
                 <CloudinaryImage
                   src={service.imageUrl}
                   alt={service.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover object-[50%_20%]"
+                  className="object-cover object-center"
                 />
               </div>
             </div>

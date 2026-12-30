@@ -48,7 +48,7 @@ export default async function PortfolioPage() {
           fallback={
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {Array.from({ length: 8 }).map((_, idx) => (
-                <Skeleton key={idx} className="aspect-[9/19] w-full rounded-[16px]" />
+                <Skeleton key={idx} className="aspect-[4/3] w-full rounded-[16px]" />
               ))}
             </div>
           }

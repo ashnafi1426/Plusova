@@ -32,7 +32,7 @@ export function VideoCard({ project, onPlay }: VideoCardProps) {
   const tiktokHandle = project.results?.find((r) => r.label === "TikTok")?.value;
   const followers = project.results?.find((r) => r.label === "Followers")?.value;
   const frame =
-    "relative block aspect-[9/19] w-full overflow-hidden rounded-[16px] border border-ink-200 bg-white transition-all duration-300 group-hover:border-gold-500 group-hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2";
+    "relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-ink-200 bg-ink-900 transition-all duration-300 group-hover:border-gold-500 group-hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2";
 
   return (
     <article className="group flex flex-col">
@@ -43,8 +43,8 @@ export function VideoCard({ project, onPlay }: VideoCardProps) {
             src={project.posterUrl}
             alt={project.clientName}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-            className="object-contain object-top transition-transform duration-300 group-hover:scale-[1.02]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-transparent p-4 pt-16 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             <p className="truncate text-base font-bold text-white">{project.clientName}</p>

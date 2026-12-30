@@ -29,7 +29,7 @@ export default async function TestimonialsPage() {
 
   return (
     <>
-      <TestimonialsHero imageUrl="/brand/plusova-yt-banner.jpg" />
+      <TestimonialsHero imageUrl="/uploads/projects/yt-0-vwsvUpjbA.jpg" />
 
       <div id="testimonials-grid" className="scroll-mt-20">
         {testimonials.length > 0 ? (

@@ -31,7 +31,7 @@ export function BrandBand() {
         </div>
       </div>
       <div className="relative ml-4 h-[240px] overflow-hidden rounded-tl-[24px] border-l-[6px] border-t-[6px] border-white/90 bg-ink-900 sm:ml-6 sm:h-[300px] sm:rounded-tl-[28px] sm:border-l-[10px] sm:border-t-[10px] md:absolute md:bottom-0 md:right-0 md:top-[60px] md:ml-0 md:h-auto md:w-[46%] lg:top-[70px]">
-        <CloudinaryImage src="/brand/plusova-yt-banner.jpg" alt="Plusova Media Solution — We grow your business" fill sizes="(max-width: 768px) 100vw, 46vw" className="object-cover object-center" />
+        <CloudinaryImage src="/brand/service-marketing.svg" alt="Plusova Media Solution — Digital marketing & social growth" fill sizes="(max-width: 768px) 100vw, 46vw" className="object-cover object-center" />
       </div>
     </section>
   );

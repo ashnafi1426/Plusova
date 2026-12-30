@@ -31,7 +31,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <AboutHero imageUrl={settings.aboutImageUrl ?? "/brand/plusova-yt-banner.jpg"} />
+      <AboutHero imageUrl="/uploads/projects/yt-3lJndplF3p0.jpg" />
 
       <AboutPreview
         variant="white"

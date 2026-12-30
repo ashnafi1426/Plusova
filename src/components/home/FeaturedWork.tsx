@@ -28,7 +28,7 @@ export function FeaturedWork({ projects }: { projects: PublicProjectCardData[] }
         <SectionHeading
           eyebrow="Our portfolio"
           title="Recent work"
-          subtitle="Vertical videos made to be watched on a phone. Tap one to watch it in full."
+          subtitle="Websites, branding, and business content made for Ethiopian brands. Tap a project to view details."
         />
 
         {/* Swipeable on phones, three across from tablet up */}
